@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-fr="TP de VOM, Faculté de Physique, USTHB" data-en="VOM labs, Faculty of Physics, USTHB">TP de VOM, Faculté de Physique, USTHB</title>
+<meta name="description" content="Paillasse virtuelle des TP de vibrations et ondes mécaniques (Physique 3), Faculté de Physique, USTHB. / Virtual bench for the vibrations and mechanical waves labs (Physics 3), Faculty of Physics, USTHB.">
+<link rel="icon" href="assets/img/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/polices.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+<script src="assets/js/langue.js"></script>
+</head>
+<body>
+<header class="barre">
+  <a class="marque" href="index.html" aria-current="page"><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#b9d6cb"/><path d="M15 15C15 24 24 20 24 30" fill="none" stroke="#d3322b" stroke-width="4.5"/><circle cx="15" cy="13" r="8.5" fill="#d3322b" stroke="#14213d" stroke-width="2"/><circle cx="15" cy="13" r="3" fill="#14213d"/></svg><span>TP de VOM<small lang="fr">USTHB, Faculté de Physique</small><small lang="en">USTHB, Faculty of Physics</small></span></a>
+  <nav class="liens"><a href="paillasse.html"><span lang="fr">Paillasse</span><span lang="en">Bench</span></a><a href="guide.html"><span lang="fr">Mode d'emploi</span><span lang="en">User guide</span></a><a href="exercices.html"><span lang="fr">Exercices</span><span lang="en">Exercises</span></a></nav>
+  <div class="lang"><button data-l="fr" aria-label="Français">FR</button><button data-l="en" aria-label="English">EN</button></div>
+</header>
+
+<main>
+<section class="facade">
+  <div class="cadre">
+    <div class="accroche">
+      <h1><span lang="fr">Câblez, réglez, mesurez</span><span lang="en">Wire it, set it, measure it</span></h1>
+      <p><span lang="fr">Les cinq TP de vibrations et ondes mécaniques sur une paillasse virtuelle, avec les mêmes fils qu'en salle. Branchez la fiche rouge sur un TP pour voir son signal.</span><span lang="en">The five vibrations and mechanical waves labs on a virtual bench, with the same wires as in the lab room. Plug the red lead into a lab to see its signal.</span></p>
+    </div>
+    <div class="poste0" id="poste0">
+      <div class="vitre"><canvas id="ecran0" role="img" aria-label="Oscilloscope"></canvas></div>
+      <div class="rail" id="rail" role="radiogroup" aria-label="TP">
+        <span class="src" aria-hidden="true"><i id="depart"></i><b lang="fr">entrée</b><b lang="en">input</b></span>
+        <button role="radio" data-t="tp0"><i></i><b lang="fr">TP0</b><b lang="en">Lab 0</b></button>
+        <button role="radio" data-t="tp1"><i></i><b lang="fr">TP1</b><b lang="en">Lab 1</b></button>
+        <button role="radio" data-t="tp2"><i></i><b lang="fr">TP2</b><b lang="en">Lab 2</b></button>
+        <button role="radio" data-t="tp3"><i></i><b lang="fr">TP3</b><b lang="en">Lab 3</b></button>
+        <button role="radio" data-t="tp4"><i></i><b lang="fr">TP4</b><b lang="en">Lab 4</b></button>
+      </div>
+      <svg class="cordon" id="cordon" aria-hidden="true"></svg>
+      <span class="prise" id="prise"></span>
+    </div>
+    <div class="choix" aria-live="polite">
+      <div><h2 id="cT"></h2><p id="cP"></p></div>
+      <a class="btn pri" id="cA" href="paillasse.html"></a>
+    </div>
+  </div>
+</section>
+
+<section class="etabli">
+  <div class="cadre">
+    <h2><span lang="fr">Les fils posés sur la table</span><span lang="en">The wires on the table</span></h2>
+    <p class="chapo"><span lang="fr">Chaque fil a un rôle, comme en salle. Le simulateur accepte vos erreurs et l'écran en montre l'effet : sans le long fil noir, par exemple, un ronflement à 50 Hz brouille l'image.</span><span lang="en">Each wire has a role, as in the lab. The simulator accepts your mistakes and the screen shows what they do: without the long black wire, for instance, a 50 Hz hum blurs the picture.</span></p>
+    <ul class="fils" id="fils">
+      <li data-c="#2a6fd6" data-l="16"><div><b lang="fr">Petit fil bleu</b><b lang="en">Short blue wire</b><p><span lang="fr">De la sortie du GBF à l'entrée du pont diviseur.</span><span lang="en">From the generator output to the voltage divider input.</span></p></div></li>
+      <li data-c="#39434b" data-l="16"><div><b lang="fr">Petit fil noir</b><b lang="en">Short black wire</b><p><span lang="fr">De la masse du GBF à la masse du montage.</span><span lang="en">From the generator ground to the circuit ground.</span></p></div></li>
+      <li data-c="#1c9a53" data-l="30"><div><b lang="fr">Fils verts</b><b lang="en">Green wires</b><p><span lang="fr">Entre les composants : boîte de résistances, bobines, condensateurs.</span><span lang="en">Between the components: resistance box, coils, capacitors.</span></p></div></li>
+      <li data-c="#d3322b" data-l="58" data-n="2"><div><b lang="fr">Deux longs fils rouges</b><b lang="en">Two long red wires</b><p><span lang="fr">Les voies CH1 et CH2 de l'oscilloscope. On les déplace d'un point à l'autre.</span><span lang="en">Oscilloscope channels CH1 and CH2. You move them from point to point.</span></p></div></li>
+      <li data-c="#39434b" data-l="58"><div><b lang="fr">Long fil noir</b><b lang="en">Long black wire</b><p><span lang="fr">La masse de l'oscilloscope, reliée à celle du montage.</span><span lang="en">The oscilloscope ground, connected to the circuit ground.</span></p></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="seances">
+  <div class="cadre">
+    <h2><span lang="fr">Les cinq séances</span><span lang="en">The five sessions</span></h2>
+    <div class="tab">
+    <table>
+      <thead><tr><th></th><th><span lang="fr">Vous montez</span><span lang="en">You build</span></th><th><span lang="fr">Vous mesurez</span><span lang="en">You measure</span></th><th></th></tr></thead>
+      <tbody>
+      <tr><th scope="row"><b lang="fr">TP0</b><b lang="en">Lab 0</b><span lang="fr">Prise en main et circuit RC</span><span lang="en">First steps and RC circuit</span></th><td><span lang="fr">Le GBF seul, puis chargé par R, puis un circuit RC</span><span lang="en">The generator alone, then loaded by R, then an RC circuit</span></td><td><span lang="fr">Une amplitude, une période, la résistance interne du GBF, un déphasage</span><span lang="en">An amplitude, a period, the generator internal resistance, a phase shift</span></td><td><a href="paillasse.html?tp=tp0"><span lang="fr">Câbler</span><span lang="en">Wire it</span></a></td></tr>
+      <tr><th scope="row"><b lang="fr">TP1</b><b lang="en">Lab 1</b><span lang="fr">RLC libre</span><span lang="en">Free RLC</span></th><td><span lang="fr">Le pont diviseur et un circuit RLC en série, attaqué par un signal carré</span><span lang="en">The voltage divider and a series RLC circuit driven by a square wave</span></td><td><span lang="fr">La résistance critique, la pseudo-période <i class="f">T</i>, le décrément <i class="f">D</i>, puis <i class="f">R<sub>x</sub></i> et <i class="f">C<sub>x</sub></i></span><span lang="en">The critical resistance, the pseudo-period <i class="f">T</i>, the decrement <i class="f">D</i>, then <i class="f">R<sub>x</sub></i> and <i class="f">C<sub>x</sub></i></span></td><td><a href="paillasse.html?tp=tp1"><span lang="fr">Câbler</span><span lang="en">Wire it</span></a></td></tr>
+      <tr><th scope="row"><b lang="fr">TP2</b><b lang="en">Lab 2</b><span lang="fr">RLC forcé</span><span lang="en">Forced RLC</span></th><td><span lang="fr">Le même circuit, en régime sinusoïdal</span><span lang="en">The same circuit, with a sine wave</span></td><td><span lang="fr">La résonance <i class="f">f<sub>0</sub></i>, la bande passante, le facteur de qualité <i class="f">Q</i></span><span lang="en">The resonance <i class="f">f<sub>0</sub></i>, the bandwidth, the quality factor <i class="f">Q</i></span></td><td><a href="paillasse.html?tp=tp2"><span lang="fr">Câbler</span><span lang="en">Wire it</span></a></td></tr>
+      <tr><th scope="row"><b lang="fr">TP3</b><b lang="en">Lab 3</b><span lang="fr">Circuits couplés, libres</span><span lang="en">Coupled circuits, free</span></th><td><span lang="fr">Deux circuits LC couplés par <i class="f">C<sub>0</sub></i></span><span lang="en">Two LC circuits coupled by <i class="f">C<sub>0</sub></i></span></td><td><span lang="fr">Les battements, les deux modes propres, le couplage <i class="f">K</i>, avec CH1&nbsp;−&nbsp;CH2</span><span lang="en">Beats, both normal modes, the coupling <i class="f">K</i>, using CH1&nbsp;−&nbsp;CH2</span></td><td><a href="paillasse.html?tp=tp3"><span lang="fr">Câbler</span><span lang="en">Wire it</span></a></td></tr>
+      <tr><th scope="row"><b lang="fr">TP4</b><b lang="en">Lab 4</b><span lang="fr">Circuits couplés, forcés</span><span lang="en">Coupled circuits, forced</span></th><td><span lang="fr">Le même montage en sinus, puis d'autres condensateurs de couplage</span><span lang="en">The same circuit with a sine wave, then other coupling capacitors</span></td><td><span lang="fr">Les résonances <i class="f">f<sub>1</sub></i> et <i class="f">f<sub>2</sub></i>, l'antirésonance, l'effet de <i class="f">C<sub>0</sub></i></span><span lang="en">Resonances <i class="f">f<sub>1</sub></i> and <i class="f">f<sub>2</sub></i>, the anti-resonance, the effect of <i class="f">C<sub>0</sub></i></span></td><td><a href="paillasse.html?tp=tp4"><span lang="fr">Câbler</span><span lang="en">Wire it</span></a></td></tr>
+      </tbody>
+    </table></div>
+    <div class="avis">
+      <p><b lang="fr">Ces mesures ne vont pas dans le compte rendu.</b><b lang="en">These measurements do not go in your report.</b> <span lang="fr">Les bobines et les condensateurs du simulateur n'ont pas les valeurs de ceux du labo, et leurs valeurs ne sont pas affichées. Le site sert à apprendre à câbler et à lire l'oscilloscope avant la séance.</span><span lang="en">The coils and capacitors of the simulator do not have the values of those in the lab, and their values are not shown. The site is for learning to wire and to read the oscilloscope before the session.</span></p>
+      <p><span lang="fr">Première fois devant un oscilloscope ? Lisez le <a href="guide.html">mode d'emploi</a>, puis faites les <a href="exercices.html">24 exercices corrigés</a>.</span><span lang="en">First time with an oscilloscope? Read the <a href="guide.html">user guide</a>, then try the <a href="exercices.html">24 self-checking exercises</a>.</span></p>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="pied">
+  <p><b><span lang="fr">Faculté de Physique, USTHB.</span><span lang="en">Faculty of Physics, USTHB.</span></b> <span lang="fr">Travaux pratiques de Physique 3, vibrations et ondes mécaniques.</span><span lang="en">Physics 3 laboratory sessions, vibrations and mechanical waves.</span></p>
+  <p><span lang="fr">Le GBF et l'oscilloscope ont été dessinés pour ce site et ne reproduisent aucun modèle du commerce. La progression reste dans votre navigateur, rien n'est envoyé.</span><span lang="en">The generator and the oscilloscope were drawn for this site and do not reproduce any commercial model. Your progress stays in your browser, nothing is sent.</span></p>
+</footer>
+<script src="assets/js/signaux.js"></script>
+<script src="assets/js/accueil.js"></script>
+</body>
+</html>

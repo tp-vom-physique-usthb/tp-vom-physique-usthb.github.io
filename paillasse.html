@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-fr="La paillasse, TP de VOM, USTHB" data-en="The bench, VOM labs, USTHB">La paillasse, TP de VOM, USTHB</title>
+<meta name="description" content="Câblez les montages des TP0 à TP4 avec des fils, réglez le GBF et mesurez à l'oscilloscope. / Wire the circuits of Labs 0 to 4, set the generator and measure on the oscilloscope.">
+<link rel="icon" href="assets/img/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/polices.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/paillasse.css">
+<script src="assets/js/langue.js"></script>
+</head>
+<body class="poste">
+<header class="barre">
+  <a class="marque" href="index.html"><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#b9d6cb"/><path d="M15 15C15 24 24 20 24 30" fill="none" stroke="#d3322b" stroke-width="4.5"/><circle cx="15" cy="13" r="8.5" fill="#d3322b" stroke="#14213d" stroke-width="2"/><circle cx="15" cy="13" r="3" fill="#14213d"/></svg><span>TP de VOM<small>USTHB</small></span></a>
+  <div class="tps" id="tps" role="group"></div>
+  <div class="mod" id="mod" role="group"><button data-mod="b"><span data-k="mB"></span></button><button data-mod="w"><span data-k="mW"></span></button></div>
+  <nav class="liens"><a href="guide.html"><span lang="fr">Mode d'emploi</span><span lang="en">User guide</span></a><a href="exercices.html"><span lang="fr">Exercices</span><span lang="en">Exercises</span></a></nav>
+  <button class="gde" id="gde" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 2H2v5M13 2h5v5M7 18H2v-5M13 18h5v-5"/></svg><span data-k="gde"></span></button>
+  <div class="lang"><button data-l="fr" aria-label="Français">FR</button><button data-l="en" aria-label="English">EN</button></div>
+</header>
+
+<main class="bench">
+<h1 class="sr"><span lang="fr">Paillasse virtuelle : montage, GBF et oscilloscope</span><span lang="en">Virtual bench: circuit, generator and oscilloscope</span></h1>
+<div class="rig" id="rig">
+
+<section class="scope app" id="scope" aria-label="Oscilloscope">
+  <div class="tools">
+    <div><button class="key" data-act="auto">Autoset</button><button class="key" data-act="asc">Autoscale</button><button class="key" data-act="dflt">Default</button></div>
+    <div><button class="key" data-act="meas">Measure</button><button class="key" data-act="cur">Cursor</button><button class="key" data-act="snap">Snapshot</button></div>
+    <div><button class="key" data-act="disp">Display</button><button class="key" data-act="acq">Acquire</button><button class="key" data-act="save">Save</button></div>
+    <div><button class="key" data-act="util">Utility</button><button class="key" data-act="helpk">Help</button></div>
+  </div>
+  <div class="scr">
+    <div class="bez"><div class="glass" id="glass">
+      <div data-h="screen"><canvas id="cv" role="img" aria-label="Écran de l'oscilloscope"></canvas></div>
+      <div class="rm" id="rm" hidden></div>
+      <div class="bm"><div class="ros" id="ros" data-h="ros"></div><div class="mcs" id="mcs"></div></div>
+      <div class="emp" id="emp" hidden><p data-k="emp"></p><button class="btn pri" id="empb" data-k="empB"></button></div>
+    </div></div>
+    <div class="fk"><span class="fks" id="fks" data-h="fk"></span><button class="soft b" data-act="moff" data-h="moff">Menu<br>Off</button></div>
+    <div class="hk" data-h="hk"><span class="hks" id="hks"></span></div>
+  </div>
+  <div class="cmd">
+    <div class="rs"><button class="key" data-act="run">Run/Stop</button><button class="key" data-act="single">Single</button></div>
+    <div class="zn vz"><h4>Vertical <small data-k="zV"></small></h4>
+      <div class="vs"><button class="key c1" data-act="ch0">CH1</button>
+        <span class="kl">Position</span><div class="knob p" style="--c:var(--c1)" data-knob="pos0" data-h="pos0"><i></i></div>
+        <span class="kl">Scale <small>V/div</small></span><div class="knob lg" style="--c:var(--c1)" data-knob="vd0" data-h="vd0"><i></i></div><span class="lr"><span>V</span><span>mV</span></span></div>
+      <div class="vs"><button class="key c2" data-act="ch1">CH2</button>
+        <span class="kl">Position</span><div class="knob p" style="--c:var(--c2)" data-knob="pos1" data-h="pos1"><i></i></div>
+        <span class="kl">Scale <small>V/div</small></span><div class="knob lg" style="--c:var(--c2)" data-knob="vd1" data-h="vd1"><i></i></div><span class="lr"><span>V</span><span>mV</span></span></div>
+    </div>
+    <div class="zn mz1"><h4 data-k="zC"></h4><button class="key mk" data-act="math">Math</button><div class="knob p md" style="--c:#ff9b73" data-knob="multi" data-h="multi"><i></i></div><span class="kl" data-k="mk2"></span></div>
+    <div class="zn tz"><h4>Horizontal <small data-k="zH"></small></h4>
+      <div class="it"><span class="kl">Position</span><div class="knob p" style="--c:#fff" data-knob="hpos" data-h="hpos"><i></i></div></div>
+      <button class="key" data-act="hor">Zoom</button>
+      <div class="it"><span class="kl">Scale <small>s/div</small></span><div class="knob lg" style="--c:#fff" data-knob="td" data-h="td"><i></i></div><span class="lr"><span>s</span><span>ns</span></span></div>
+    </div>
+    <div class="zn gz"><h4>Trigger</h4><span class="kl">Level</span><div class="knob p" style="--c:#ffa63d" data-knob="lvl" data-h="lvl"><i></i></div><button class="key" data-act="trig">Menu</button><button class="key" data-act="force">Force</button></div>
+    <div class="ent">
+      <div class="pair" style="--c:var(--c1)" id="so0" data-h="b0"><b>CH1</b><span class="ban n" id="so0n"></span><span class="ban r" id="so0r"></span></div>
+      <div class="pair" style="--c:var(--c2)" id="so1" data-h="b1"><b>CH2</b><span class="ban n" id="so1n"></span><span class="ban r" id="so1r"></span></div>
+      <div class="xt"><b>EXT</b><button class="bnc" id="soX" data-h="bx" data-ext="1" aria-label="EXT"></button></div>
+    </div>
+  </div>
+</section>
+
+<section class="gbf app" id="gbf" aria-label="GBF">
+  <div class="zd"><div class="lcdw" data-h="lcd"><svg id="lcd" viewBox="0 0 172 118" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Afficheur du GBF"></svg><button class="lcdm" id="lcdm" hidden></button></div>
+    <div class="gds"><button class="pb" data-g="dsO" data-h="dsO">Offset</button><button class="pb" data-g="dsP" data-h="dsP">Vpp / Vrms</button></div></div>
+  <div class="zrf"><div class="zn gz0"><h4>Range <small data-k="zR"></small></h4><div class="pr" id="prR" data-h="rg"></div></div>
+    <div class="zn gz2"><h4>Function</h4><div class="fr"><div class="pr" id="prF" data-h="fn"></div><button class="pb" data-g="sym" data-h="sym">Symmetry</button><div class="knob sm" style="--c:#fff" data-knob="gsy" data-h="symk"><i></i></div></div></div></div>
+  <div class="zn zf"><h4>Frequency</h4><div class="rk" data-ring="f" style="width:140px;height:124px"><div class="knob xl" style="--c:#fff" data-knob="gdl" data-h="dial"><i></i></div></div></div>
+  <div class="zn zl"><h4 data-k="zL"></h4><div class="lvz"><span class="kl">Amplitude</span><span class="kl">DC offset</span>
+    <div class="rk" data-ring="a" style="width:72px;height:68px"><div class="knob" style="--c:#fff" data-knob="gam" data-h="amp"><i></i></div></div>
+    <div class="rk" data-ring="o" style="width:72px;height:68px"><div class="knob p" style="--c:#fff" data-knob="gof" data-h="off"><i></i></div></div></div>
+    <div class="att" id="prA" data-h="att"></div></div>
+  <div class="zn zo"><h4 data-k="zS"></h4>
+    <div class="aux"><button class="bnc" id="goX" data-h="aux" data-ext="1" aria-label="AUX OUT"></button><span>AUX<small>TTL</small></span></div>
+    <div class="sw" role="group"><button class="pb" id="go50" data-h="o50" data-out="50">50 Ω</button><button class="pb" id="go600" data-h="o600" data-out="600">600 Ω</button></div>
+    <div class="bo"><span class="ban r" id="gor" data-h="o50"></span><span class="ban n" id="gon"></span></div>
+  </div>
+  <div class="gmask" id="gmask" hidden><span data-k="gmask"></span><button class="btn" id="reveal" data-k="reveal"></button></div>
+</section>
+
+<aside class="cote" id="cote">
+  <div class="dock" id="dock"><div class="bk" id="bk" hidden></div><div class="tk" id="ctask" hidden></div></div>
+  <section class="plaq" id="plaq" data-h="plaq">
+    <div class="kit" id="kit" role="group" hidden></div>
+    <svg id="sch" role="group" aria-label="Schéma du montage"></svg>
+    <p class="hint" data-k="drag"></p>
+    <div class="mz" id="mz"></div>
+    <div class="reg">
+      <div class="dcb" id="dcb" hidden><b id="dcl"></b><span class="dck"><span class="knob p" data-knob="r3" data-h="dec"><i></i></span><small>×1000</small></span><span class="dck"><span class="knob p" data-knob="r2" data-h="dec"><i></i></span><small>×100</small></span><span class="dck"><span class="knob p" data-knob="r1" data-h="dec"><i></i></span><small>×10</small></span><span class="dck"><span class="knob p" data-knob="r0" data-h="dec"><i></i></span><small>×1</small></span><label><input type="text" inputmode="numeric" id="dcv" autocomplete="off"> Ω</label></div>
+      <div class="prm" id="prm"></div>
+    </div>
+    <p class="nt" data-k="hid"></p>
+  </section>
+</aside>
+
+<svg class="cab" id="cab" aria-hidden="true"></svg>
+<div class="jk" id="jk" hidden></div><button class="wdel" id="wdel" hidden></button><div class="tip" id="tip" hidden></div>
+<button class="plug" id="pl0" data-pl="0"></button><button class="plug" id="pl1" data-pl="1"></button>
+<div class="hl" id="hl" aria-live="polite"><b id="hT"></b> <span id="hX"></span></div>
+</div>
+<button class="pip lf" id="pip" hidden><canvas id="pc" aria-hidden="true"></canvas></button>
+</main>
+<footer class="pied"><p data-k="src"></p></footer>
+<script src="assets/js/textes.js"></script>
+<script src="assets/js/paillasse.js"></script>
+</body>
+</html>

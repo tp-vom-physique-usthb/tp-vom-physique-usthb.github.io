@@ -1,0 +1,246 @@
+/* TP de VOM, USTHB. Couleurs, texte et éléments communs à toutes les pages.
+   Les couleurs viennent de la salle : carrelage blanc, émail vert d'eau, encre, et les cinq fils du montage. */
+:root {
+  --carreau: #f6f9f8;
+  --joint: #d5e0dd;
+  --blanc: #fff;
+  --encre: #14213d;
+  --encre2: #4b5975;
+  --email: #b9d6cb;
+  --email2: #a3c7b9;
+  --email3: #6d9a89;
+  --rouge: #d3322b;
+  --bleu: #1d5fc4;
+  --vert: #168a4a;
+  --noir: #20272c;
+  --jaune: #ffd92e;
+  --ecran: #06181a;
+  --txt: 'Sofia Sans', 'VOM Symboles', system-ui, sans-serif;
+  --tit: 'Sofia Sans Semi Condensed', 'Sofia Sans', 'VOM Symboles', system-ui, sans-serif;
+  --lcd: B612, 'Sofia Sans', 'VOM Symboles', monospace;
+  --mat: 'STIX Two Text', 'Times New Roman', serif;
+  color-scheme: light;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  background: var(--carreau);
+  color: var(--encre);
+  font: 400 17px/1.5 var(--txt);
+  overflow-x: clip;
+}
+h1,
+h2,
+h3,
+h4,
+p,
+ol,
+ul,
+figure {
+  margin: 0;
+}
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--tit);
+  font-weight: 750;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+a {
+  color: inherit;
+}
+:focus-visible {
+  outline: 3px solid #ff8a1f;
+  outline-offset: 2px;
+}
+[hidden] {
+  display: none !important;
+}
+html[lang='fr'] [lang='en'],
+html[lang='en'] [lang='fr'] {
+  display: none !important;
+}
+.f {
+  font-family: var(--mat);
+  font-style: italic;
+  font-size: 1.04em;
+}
+sub,
+sup {
+  line-height: 0;
+  font-size: 0.72em;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* barre du haut */
+.barre {
+  display: flex;
+  align-items: center;
+  gap: 8px 26px;
+  padding: 0 max(16px, calc((100vw - 1280px) / 2));
+  min-height: 56px;
+  background: var(--blanc);
+  border-bottom: 1px solid var(--joint);
+  font-family: var(--tit);
+}
+.marque {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 22px;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.marque svg {
+  width: 30px;
+  height: 30px;
+  flex: none;
+}
+.marque small {
+  display: block;
+  font: 500 13.5px/1.1 var(--tit);
+  color: var(--encre2);
+  margin-top: 3px;
+}
+.liens {
+  display: flex;
+  gap: 4px 22px;
+  margin-left: auto;
+  font-weight: 600;
+  font-size: 17px;
+}
+.liens a {
+  text-decoration: none;
+  padding: 16px 0 13px;
+  border-bottom: 3px solid transparent;
+  white-space: nowrap;
+}
+.liens a:hover {
+  border-color: var(--email3);
+}
+.liens a[aria-current] {
+  border-color: var(--rouge);
+}
+.lang {
+  display: flex;
+  gap: 2px;
+  font-weight: 700;
+  font-size: 15px;
+}
+.lang button {
+  border: 0;
+  background: none;
+  min-width: 40px;
+  min-height: 40px;
+  border-radius: 5px;
+  color: var(--encre2);
+}
+.lang button:hover {
+  background: var(--joint);
+}
+.lang button.on {
+  background: var(--encre);
+  color: #fff;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 18px;
+  border-radius: 6px;
+  border: 1.5px solid var(--encre);
+  background: var(--blanc);
+  font: 650 17px/1.15 var(--tit);
+  text-decoration: none;
+  color: var(--encre);
+}
+.btn:hover {
+  background: #e8f1ee;
+}
+.btn.pri {
+  background: var(--encre);
+  color: #fff;
+}
+.btn.pri:hover {
+  background: #263a66;
+}
+
+/* bas de page */
+.pied {
+  padding: 34px max(16px, calc((100vw - 1280px) / 2)) 44px;
+  background: var(--encre);
+  color: #dfe8ee;
+  font-size: 15.5px;
+  line-height: 1.5;
+}
+.pied p {
+  max-width: 82ch;
+}
+.pied p + p {
+  margin-top: 10px;
+}
+.pied b {
+  color: #fff;
+}
+@media (max-width: 760px) {
+  .barre {
+    flex-wrap: wrap;
+    padding: 8px 14px 0;
+    gap: 2px 16px;
+  }
+  .liens {
+    order: 3;
+    width: 100%;
+    margin: 0;
+    gap: 20px;
+    overflow-x: auto;
+  }
+  .liens a {
+    padding: 9px 0 8px;
+  }
+  .lang {
+    margin-left: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+@media print {
+  .barre .liens,
+  .lang {
+    display: none;
+  }
+}
