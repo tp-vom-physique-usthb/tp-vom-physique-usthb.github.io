@@ -2643,6 +2643,11 @@ html[lang='en'] #gon::before {
   }
 }
 
+/* mention des valeurs d'entraînement */
+.plaq > .nt {
+  font-size: 16.5px;
+  color: var(--texte);
+}
 /* boîte R : boutons − et + sous chaque décade */
 .dck {
   gap: 3px;

@@ -123,7 +123,7 @@ const TEXTES = (() => {
       coil1: 'Bobine',
       modA: 'Modèle A',
       modB: 'Modèle B',
-      hid: "Composants d'entraînement : valeurs cachées, différentes de celles du labo. N'utilisez pas les mesures faites ici dans votre compte rendu.",
+      hid: 'Les valeurs des éléments électriques dans ces simulations ne reflètent pas les vraies valeurs utilisées au laboratoire, en TP présentiel. Ne recopiez pas ces mesures dans votre compte rendu.',
       resL: 'R (Ω)',
       resV: 'R variable (Ω)',
       capa: 'Condensateur',
@@ -728,7 +728,7 @@ const TEXTES = (() => {
       coil1: 'Coil',
       modA: 'Type A',
       modB: 'Type B',
-      hid: 'Training components: hidden values, different from those in the lab. Do not use measurements made here in your lab report.',
+      hid: 'The values of the electrical components in these simulations do not reflect the real values used in the laboratory, in the in-person sessions. Do not copy these measurements into your report.',
       resL: 'R (Ω)',
       resV: 'Variable R (Ω)',
       capa: 'Capacitor',
@@ -1861,7 +1861,7 @@ const TEXTES = (() => {
     mB: 'À câbler',
     mW: 'Déjà câblé',
     emp: "Aucun fil n'arrive encore à l'oscilloscope. Suivez la feuille de manipulation.",
-    hid: "Composants d'entraînement : leurs valeurs sont cachées et ne sont pas celles du labo. Ne recopiez pas ces mesures dans votre compte rendu.",
+    hid: 'Les valeurs des éléments électriques dans ces simulations ne reflètent pas les vraies valeurs utilisées au laboratoire, en TP présentiel. Ne recopiez pas ces mesures dans votre compte rendu.',
     src: "Les deux appareils ont été dessinés pour ce site et ne reproduisent aucun modèle du commerce. Les noms des touches (Autoset, Measure, Trigger, Position, Scale) sont les termes usuels des oscilloscopes numériques. Circuits et consignes d'après les énoncés de TP de Physique 3. Hypothèses du simulateur : fils et bornes parfaits, entrées de l'oscilloscope de 1 MΩ, masses du GBF et de l'oscilloscope reliées par la terre. Avec le pont diviseur, la source vue par le circuit a une résistance de 11,1 Ω ; avec la bobine, une maille reste sous 20 Ω quand la boîte R est à 0.",
   });
   Object.assign(D.en, {
@@ -1872,7 +1872,7 @@ const TEXTES = (() => {
     mB: 'To wire',
     mW: 'Already wired',
     emp: 'No wire reaches the oscilloscope yet. Follow the instruction sheet.',
-    hid: 'Training components: their values are hidden and are not those of the lab. Do not copy these measurements into your report.',
+    hid: 'The values of the electrical components in these simulations do not reflect the real values used in the laboratory, in the in-person sessions. Do not copy these measurements into your report.',
     src: 'Both instruments were drawn for this site and do not reproduce any commercial model. The key names (Autoset, Measure, Trigger, Position, Scale) are the usual terms found on digital oscilloscopes. Circuits and instructions follow the Physics 3 lab handouts. Simulator assumptions: perfect wires and terminals, 1 MΩ oscilloscope inputs, generator and oscilloscope grounds connected through earth. With the voltage divider, the source seen by the circuit has a resistance of 11.1 Ω; with the coil, one loop stays below 20 Ω when box R is at 0.',
   });
   D.fr.extc = 'Câble AUX → EXT';

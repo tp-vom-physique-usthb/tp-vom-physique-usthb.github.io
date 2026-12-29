@@ -265,6 +265,10 @@ sup {
   margin-top: 7px;
   color: var(--doux);
 }
+.pied .reel {
+  font-weight: 600;
+  color: var(--texte);
+}
 .pied b {
   color: var(--encre);
 }
