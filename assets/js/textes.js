@@ -2022,7 +2022,7 @@ const TEXTES = (() => {
     F.tp2.cvt = ['V_C en fonction de f', 'Déphasage φ en fonction de f'];
     E.tp2.cvt = ['V_C versus f', 'Phase shift φ versus f'];
     F.tp3.st.splice(5, 0, [
-      'Tensions moyennes',
+      'Valeurs moyennes',
       'CH2 montre V₁. Sans toucher au circuit, Math CH1 − CH2 montre V₂ (ou CH2 inversée, puis +). Repérez le 0 V de chaque trace. Mesurez les valeurs autour desquelles V₁ et V₂ oscillent, là où les oscillations sont amorties : ⟨V₁⟩ = e₀/(1 + K) et ⟨V₂⟩ = K·e₀/(1 + K), donc K = ⟨V₂⟩/⟨V₁⟩.',
       ['Trace rouge = V₂', 'DC, même calibre, traces entières', 'Paliers visibles, image stable'],
       ['⟨V₁⟩ (mV)', '⟨V₂⟩ (mV)', 'K'],
@@ -2036,7 +2036,7 @@ const TEXTES = (() => {
     F.tp3.st.push([
       'Comparaison',
       'Vos trois mesures du coefficient de couplage. Laquelle est la plus précise, et pourquoi ?',
-      ['Battements', 'Tensions moyennes', 'Modes propres'],
+      ['Battements', 'Valeurs moyennes', 'Modes propres'],
     ]);
     E.tp3.st.push([
       'Comparison',
@@ -2132,7 +2132,7 @@ const TEXTES = (() => {
       cmL: 'au labo',
       cmR: [
         ['Battements', '(F₂² − F₁²)/(F₂² + F₁²)'],
-        ['Tensions moyennes', '⟨V₂⟩/⟨V₁⟩'],
+        ['Valeurs moyennes', '⟨V₂⟩/⟨V₁⟩'],
         ['Modes propres', '(T₁² − T₂²)/(T₁² + T₂²)'],
         ['Calcul théorique', 'C/(C + C₀)'],
       ],
