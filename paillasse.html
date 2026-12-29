@@ -8,7 +8,7 @@
 <link rel="icon" href="assets/img/icone.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/polices.css">
 <link rel="stylesheet" href="assets/css/site.css">
-<link rel="stylesheet" href="assets/css/paillasse.css">
+<link rel="stylesheet" href="assets/css/paillasse.css?v=2">
 <script src="assets/js/langue.js"></script>
 </head>
 <body class="poste">
@@ -86,14 +86,16 @@
 </section>
 
 <aside class="cote" id="cote">
-  <div class="dock" id="dock"><div class="bk" id="bk" hidden></div><div class="tk" id="ctask" hidden></div></div>
+  <div class="dock" id="dock"><div class="bk" id="bk" hidden></div><div class="tk" id="ctask" hidden></div>
+    <div class="dcb" id="dcb" hidden><b id="dcl"></b><span class="dck"><span class="knob p" data-knob="r3" data-h="dec"><i></i></span><small>×1000</small></span><span class="dck"><span class="knob p" data-knob="r2" data-h="dec"><i></i></span><small>×100</small></span><span class="dck"><span class="knob p" data-knob="r1" data-h="dec"><i></i></span><small>×10</small></span><span class="dck"><span class="knob p" data-knob="r0" data-h="dec"><i></i></span><small>×1</small></span><label><input type="text" inputmode="numeric" id="dcv" autocomplete="off"> Ω</label></div>
+  </div>
+  <section class="cbe" id="cbe" hidden></section>
   <section class="plaq" id="plaq" data-h="plaq">
     <div class="kit" id="kit" role="group" hidden></div>
     <svg id="sch" role="group" aria-label="Schéma du montage"></svg>
     <p class="hint" data-k="drag"></p>
     <div class="mz" id="mz"></div>
     <div class="reg">
-      <div class="dcb" id="dcb" hidden><b id="dcl"></b><span class="dck"><span class="knob p" data-knob="r3" data-h="dec"><i></i></span><small>×1000</small></span><span class="dck"><span class="knob p" data-knob="r2" data-h="dec"><i></i></span><small>×100</small></span><span class="dck"><span class="knob p" data-knob="r1" data-h="dec"><i></i></span><small>×10</small></span><span class="dck"><span class="knob p" data-knob="r0" data-h="dec"><i></i></span><small>×1</small></span><label><input type="text" inputmode="numeric" id="dcv" autocomplete="off"> Ω</label></div>
       <div class="prm" id="prm"></div>
     </div>
     <p class="nt" data-k="hid"></p>
@@ -108,7 +110,7 @@
 <button class="pip lf" id="pip" hidden><canvas id="pc" aria-hidden="true"></canvas></button>
 </main>
 <footer class="pied"><p data-k="src"></p></footer>
-<script src="assets/js/textes.js"></script>
-<script src="assets/js/paillasse.js"></script>
+<script src="assets/js/textes.js?v=2"></script>
+<script src="assets/js/paillasse.js?v=2"></script>
 </body>
 </html>

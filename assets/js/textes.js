@@ -1903,5 +1903,279 @@ const TEXTES = (() => {
   };
   D.fr.H.helpk = ['Help', "Affiche ou masque cette ligne d'aide."];
 
+  // ================= Étapes des TP1 à TP4, dans l'ordre des énoncés =================
+  {
+    const F = D.fr.bt,
+      E = D.en.bt;
+    F.tp1.st.splice(
+      4,
+      2,
+      [
+        'R_c',
+        "<b>Régime critique.</b> Partez de R = 0 : le régime est pseudo-périodique. Augmentez R avec la boîte ci-dessous en regardant u<sub>C</sub> à l'écran. La valeur à laquelle les oscillations disparaissent est R<sub>c</sub>. Au-delà, jusqu'à 9999 Ω, le régime est apériodique.",
+        [],
+        ['R_c (Ω)'],
+      ],
+      [
+        'T et D',
+        'Remettez R à 0. Mesurez la pseudo-période T et D = ln(u₁/u₂), avec deux maxima successifs comptés depuis le palier. Déduisez L = (R<sub>c</sub> + r’<sub>g</sub>)·T/(4π), puis R<sub>tot</sub> = 2·L·λ avec λ = D/T, et Q = π/D. En salle, où C est connue, L se calcule avec R<sub>c</sub> et C.',
+        ['R = 0'],
+        ['T (ms)', 'D', 'L (mH)', 'R_tot (Ω)', 'Q'],
+      ],
+      [
+        'C_x',
+        'Laissez la boîte R à 0 et remplacez seulement C par C<sub>x</sub>. Mesurez le nouveau décrément D’ et la nouvelle pseudo-période T’. Avec λ’ = D’/T’, déduisez C<sub>x</sub> = T’²/(4π²·L) et R<sub>tot</sub>’ = 2·L·λ’.',
+        ['C_x en place', 'R = 0', 'CH2 sur u_C'],
+        ['T’ (ms)', 'D’', 'C_x (nF)', 'R_tot’ (Ω)'],
+      ],
+      [
+        'R_x',
+        'Gardez C<sub>x</sub> et mettez maintenant R<sub>x</sub> à la place de la boîte R. Mesurez D’’ et T’’, calculez R<sub>tot</sub>’’ = 2·L·D’’/T’’, puis déduisez R<sub>x</sub> = R<sub>tot</sub>’’ − R<sub>tot</sub>’.',
+        ['R_x et C_x en place', 'CH2 sur u_C'],
+        ['T’’ (ms)', 'D’’', 'R_tot’’ (Ω)', 'R_x (Ω)'],
+      ],
+    );
+    E.tp1.st.splice(
+      4,
+      2,
+      [
+        'R_c',
+        '<b>Critical regime.</b> Start from R = 0: the regime is pseudo-periodic. Increase R with the box below while watching u<sub>C</sub> on the screen. The value at which the oscillations disappear is R<sub>c</sub>. Beyond it, up to 9999 Ω, the regime is aperiodic.',
+        [],
+        ['R_c (Ω)'],
+      ],
+      [
+        'T and D',
+        'Set R back to 0. Measure the pseudo-period T and D = ln(u₁/u₂), with two successive maxima counted from the plateau. Deduce L = (R<sub>c</sub> + r’<sub>g</sub>)·T/(4π), then R<sub>tot</sub> = 2·L·λ with λ = D/T, and Q = π/D. In the lab, where C is known, L is computed from R<sub>c</sub> and C.',
+        ['R = 0'],
+        ['T (ms)', 'D', 'L (mH)', 'R_tot (Ω)', 'Q'],
+      ],
+      [
+        'C_x',
+        'Leave box R at 0 and replace only C by C<sub>x</sub>. Measure the new decrement D’ and the new pseudo-period T’. With λ’ = D’/T’, deduce C<sub>x</sub> = T’²/(4π²·L) and R<sub>tot</sub>’ = 2·L·λ’.',
+        ['C_x in place', 'R = 0', 'CH2 on u_C'],
+        ['T’ (ms)', 'D’', 'C_x (nF)', 'R_tot’ (Ω)'],
+      ],
+      [
+        'R_x',
+        'Keep C<sub>x</sub> and now put R<sub>x</sub> instead of box R. Measure D’’ and T’’, compute R<sub>tot</sub>’’ = 2·L·D’’/T’’, then deduce R<sub>x</sub> = R<sub>tot</sub>’’ − R<sub>tot</sub>’.',
+        ['R_x and C_x in place', 'CH2 on u_C'],
+        ['T’’ (ms)', 'D’’', 'R_tot’’ (Ω)', 'R_x (Ω)'],
+      ],
+    );
+    F.tp2.st.splice(
+      4,
+      2,
+      [
+        'Résonance',
+        "Augmentez la fréquence en regardant les deux voies : l'amplitude de u<sub>C</sub> passe par un maximum V<sub>max</sub>, à la fréquence de résonance f<sub>R</sub>. Relevez f<sub>R</sub> et V<sub>max</sub> pour R = 0, puis pour R = 100 Ω et R = 300 Ω, avec la boîte ci-dessous.",
+        [],
+        ['f_R (kHz), R = 0', 'V_max (V), R = 0', 'f_R (kHz), 100 Ω', 'V_max (V), 100 Ω', 'f_R (kHz), 300 Ω', 'V_max (V), 300 Ω'],
+      ],
+      [
+        'Courbe',
+        "<b>Tracez V<sub>C</sub> en fonction de f.</b> Pour chaque fréquence, lisez sur CH2 l'amplitude V<sub>C</sub> (du 0 V au sommet) et ajoutez le point. Faites-le pour R = 0, puis pour R = 100 Ω. Serrez les points près de la résonance. Le retard Δt, facultatif, donne la courbe du déphasage.",
+        ['R = 0 : {0}/10 points', 'R = 100 Ω : {1}/8 points'],
+      ],
+      [
+        'Bande passante',
+        'Tracez la courbe point par point, puis lisez-y Δf, écart entre les deux fréquences où V<sub>C</sub> = V<sub>max</sub>/√2. Q = f<sub>R</sub>/Δf. Comme Δf = R<sub>tot</sub>/(2πL), les 100 Ω ajoutés donnent L = 100/[2π·(Δf₁₀₀ − Δf₀)].',
+        [],
+        ['Δf (kHz), R = 0', 'Δf (kHz), 100 Ω', 'Q, R = 0', 'Q, R = 100 Ω', 'L (mH)'],
+      ],
+      [
+        'R_x et C_x',
+        "Mettez R<sub>x</sub> à la place de la boîte R et C<sub>x</sub> à la place de C. Mesurez f<sub>R</sub>’ et la bande passante Δf’, d'où Q’ = f<sub>R</sub>’/Δf’. Déduisez C<sub>x</sub> = 1/[L·(2πf<sub>R</sub>’)²] et R<sub>x</sub> = 2πL·(Δf’ − Δf₀).",
+        ['R_x et C_x en place', 'CH2 sur u_C'],
+        ['f_R’ (kHz)', 'Q’', 'R_x (Ω)', 'C_x (nF)'],
+      ],
+    );
+    E.tp2.st.splice(
+      4,
+      2,
+      [
+        'Resonance',
+        'Raise the frequency while watching both channels: the amplitude of u<sub>C</sub> goes through a maximum V<sub>max</sub>, at the resonance frequency f<sub>R</sub>. Record f<sub>R</sub> and V<sub>max</sub> for R = 0, then for R = 100 Ω and R = 300 Ω, with the box below.',
+        [],
+        ['f_R (kHz), R = 0', 'V_max (V), R = 0', 'f_R (kHz), 100 Ω', 'V_max (V), 100 Ω', 'f_R (kHz), 300 Ω', 'V_max (V), 300 Ω'],
+      ],
+      [
+        'Curve',
+        '<b>Plot V<sub>C</sub> versus f.</b> For each frequency, read on CH2 the amplitude V<sub>C</sub> (from 0 V to the peak) and add the point. Do it for R = 0, then for R = 100 Ω. Take closer points near the resonance. The delay Δt, optional, gives the phase shift curve.',
+        ['R = 0: {0}/10 points', 'R = 100 Ω: {1}/8 points'],
+      ],
+      [
+        'Bandwidth',
+        'Draw the curve through your points, then read Δf on it, the gap between the two frequencies where V<sub>C</sub> = V<sub>max</sub>/√2. Q = f<sub>R</sub>/Δf. As Δf = R<sub>tot</sub>/(2πL), the added 100 Ω give L = 100/[2π·(Δf₁₀₀ − Δf₀)].',
+        [],
+        ['Δf (kHz), R = 0', 'Δf (kHz), 100 Ω', 'Q, R = 0', 'Q, R = 100 Ω', 'L (mH)'],
+      ],
+      [
+        'R_x and C_x',
+        'Put R<sub>x</sub> instead of box R and C<sub>x</sub> instead of C. Measure f<sub>R</sub>’ and the bandwidth Δf’, hence Q’ = f<sub>R</sub>’/Δf’. Deduce C<sub>x</sub> = 1/[L·(2πf<sub>R</sub>’)²] and R<sub>x</sub> = 2πL·(Δf’ − Δf₀).',
+        ['R_x and C_x in place', 'CH2 on u_C'],
+        ['f_R’ (kHz)', 'Q’', 'R_x (Ω)', 'C_x (nF)'],
+      ],
+    );
+    F.tp2.cvf = ['f (kHz)', 'V_C (V)', 'Δt (µs), facultatif'];
+    E.tp2.cvf = ['f (kHz)', 'V_C (V)', 'Δt (µs), optional'];
+    F.tp2.cvt = ['V_C en fonction de f', 'Déphasage φ en fonction de f'];
+    E.tp2.cvt = ['V_C versus f', 'Phase shift φ versus f'];
+    F.tp3.st.splice(5, 0, [
+      'Tensions moyennes',
+      'CH2 montre V₁. Sans toucher au circuit, Math CH1 − CH2 montre V₂ (ou CH2 inversée, puis +). Repérez le 0 V de chaque trace. Mesurez les valeurs autour desquelles V₁ et V₂ oscillent, là où les oscillations sont amorties : ⟨V₁⟩ = e₀/(1 + K) et ⟨V₂⟩ = K·e₀/(1 + K), donc K = ⟨V₂⟩/⟨V₁⟩.',
+      ['Trace rouge = V₂', 'DC, même calibre, traces entières', 'Paliers visibles, image stable'],
+      ['⟨V₁⟩ (mV)', '⟨V₂⟩ (mV)', 'K'],
+    ]);
+    E.tp3.st.splice(5, 0, [
+      'Average voltages',
+      'CH2 shows V₁. Without touching the circuit, Math CH1 − CH2 shows V₂ (or invert CH2, then +). Locate the 0 V of each trace. Measure the values around which V₁ and V₂ oscillate, where the oscillations have died out: ⟨V₁⟩ = e₀/(1 + K) and ⟨V₂⟩ = K·e₀/(1 + K), so K = ⟨V₂⟩/⟨V₁⟩.',
+      ['Red trace = V₂', 'DC, same scale, whole traces', 'Plateaus visible, stable picture'],
+      ['⟨V₁⟩ (mV)', '⟨V₂⟩ (mV)', 'K'],
+    ]);
+    F.tp3.st.push([
+      'Comparaison',
+      'Vos trois mesures du coefficient de couplage. Laquelle est la plus précise, et pourquoi ?',
+      ['Battements', 'Tensions moyennes', 'Modes propres'],
+    ]);
+    E.tp3.st.push([
+      'Comparison',
+      'Your three measurements of the coupling coefficient. Which one is the most accurate, and why?',
+      ['Beats', 'Average voltages', 'Normal modes'],
+    ]);
+    F.tp4.st[4] = [
+      'Résonances',
+      'Augmentez f en suivant V₁ sur CH2 : un maximum à f₁, un minimum (antirésonance) à f<sub>min</sub>, un second maximum à f₂. V₂ est en phase avec V₁ à f₁, en opposition à f₂. K = (f₂² − f₁²)/(f₂² + f₁²).',
+      [],
+      ['f₁ (kHz)', 'f_min (kHz)', 'f₂ (kHz)', 'K'],
+    ];
+    E.tp4.st[4] = [
+      'Resonances',
+      'Raise f while watching V₁ on CH2: a maximum at f₁, a minimum (anti-resonance) at f<sub>min</sub>, a second maximum at f₂. V₂ is in phase with V₁ at f₁, opposite at f₂. K = (f₂² − f₁²)/(f₂² + f₁²).',
+      [],
+      ['f₁ (kHz)', 'f_min (kHz)', 'f₂ (kHz)', 'K'],
+    ];
+    F.tp4.st.splice(5, 0, [
+      'Courbes',
+      '<b>Tracez V₁ et V₂ en fonction de f</b>, de f₁/3 à 3·f₁ (gamme 30 kHz, puis 300 kHz). Pour chaque fréquence, lisez les amplitudes de V₁ (CH2) et de V₂ (trace rouge), du 0 V au sommet, puis ajoutez le point. Prenez environ 15 points, plus serrés près des deux résonances.',
+      ['{0}/15 points', 'Résonances et antirésonance couvertes'],
+    ]);
+    E.tp4.st.splice(5, 0, [
+      'Curves',
+      '<b>Plot V₁ and V₂ versus f</b>, from f₁/3 to 3·f₁ (30 kHz range, then 300 kHz). For each frequency, read the amplitudes of V₁ (CH2) and V₂ (red trace), from 0 V to the peak, then add the point. Take about 15 points, closer together near both resonances.',
+      ['{0}/15 points', 'Resonances and anti-resonance covered'],
+    ]);
+    F.tp4.cvf = ['f (kHz)', 'V₁ (V)', 'V₂ (V)'];
+    E.tp4.cvf = F.tp4.cvf;
+    F.tp4.cvt = ['V₁ et V₂ en fonction de f'];
+    E.tp4.cvt = ['V₁ and V₂ versus f'];
+    Object.assign(D.fr.q, {
+      mRc: "Montez R par centaines, puis par dizaines d'ohms, sans quitter l'écran des yeux. Quand u_C rejoint le palier sans le dépasser, R = R_c.",
+      mT: 'Pour T, mesurez 5 oscillations aux curseurs et divisez par 5. Pour D, repérez le palier, puis la hauteur de deux maxima successifs au-dessus de lui. r’_g = 11,1 Ω. Prenez T en secondes dans les formules.',
+      mCx: "Même méthode qu'avec C : 5 oscillations pour T’, deux maxima successifs pour D’. Dans les formules, T’ est en secondes et L en henrys. R_tot’ doit être proche de R_tot, car seul le condensateur a changé.",
+      mRx: "L'amortissement est plus fort : prenez les deux premiers maxima. R_tot’’ contient R_x et les mêmes résistances que R_tot’.",
+      mR3: "Affinez f_R par clics sur le bord du cadran. V_max est l'amplitude, du 0 V au sommet. Quand R augmente, le maximum baisse et f_R diminue un peu.",
+      mCv: "Réglez f, adaptez Scale de CH2, lisez l'amplitude de u_C puis ajoutez le point. Il faut au moins 3 points tout près du maximum, 2 nettement avant et 2 nettement après.",
+      mCv4: "Il faut 2 points ou plus près de f₁ et de f₂, un à l'antirésonance, un sous f₁/2 et un au-delà de 1,8·f₁. V₂ se lit sur la trace rouge, avec son calibre M.",
+      mBp: "Boutons « Tracer la courbe » et « Zoom », puis coupez la courbe par la ligne V_max/√2 de la même couleur. Pour R = 0, ajoutez des points là où la courbe coupe cette ligne. On peut aussi chercher ces deux fréquences directement à l'oscilloscope.",
+      mX2: 'Cherchez le maximum de u_C, divisez-le par 1,414, puis cherchez cette valeur de chaque côté. Δf₀ est la bande passante mesurée pour R = 0.',
+      dcv: "CH1 et CH2 : Coupling DC, même Scale, et traces entières à l'écran. Une trace coupée fausse la soustraction.",
+      trm: 'Base de temps vers 1 ms/div pour voir les paliers. Trigger Menu, H5, F4 : Holdoff vers 5 ms, ou source EXT avec le câble AUX.',
+      mMo: "Curseurs, Type Voltage : un curseur sur le 0 V de la trace (repère 2 ou M), l'autre sur son palier. Pour V₂, agrandissez la trace rouge et réduisez le bruit (Acquire, Average).",
+      mCo: "Terminez d'abord les étapes 5, 6 et 7 : vos trois valeurs de K s'affichent ici.",
+    });
+    Object.assign(D.en.q, {
+      mRc: 'Raise R by hundreds, then by tens of ohms, keeping your eyes on the screen. When u_C reaches the plateau without going past it, R = R_c.',
+      mT: 'For T, measure 5 oscillations with the cursors and divide by 5. For D, find the plateau, then the height of two successive maxima above it. r’_g = 11.1 Ω. Use T in seconds in the formulas.',
+      mCx: 'Same method as with C: 5 oscillations for T’, two successive maxima for D’. In the formulas, T’ is in seconds and L in henries. R_tot’ must be close to R_tot, because only the capacitor has changed.',
+      mRx: 'Damping is stronger: use the first two maxima. R_tot’’ contains R_x and the same resistances as R_tot’.',
+      mR3: 'Fine-tune f_R by clicking on the edge of the dial. V_max is the amplitude, from 0 V to the peak. When R increases, the maximum drops and f_R decreases slightly.',
+      mCv: 'Set f, adapt the CH2 Scale, read the amplitude of u_C, then add the point. You need at least 3 points very close to the maximum, 2 well below it and 2 well above it.',
+      mCv4: 'You need 2 points or more near f₁ and near f₂, one at the anti-resonance, one below f₁/2 and one above 1.8·f₁. V₂ is read on the red trace, with its own scale M.',
+      mBp: '“Draw the curve” and “Zoom” buttons, then cut the curve with the V_max/√2 line of the same colour. For R = 0, add points where the curve crosses this line. You can also look for these two frequencies directly on the oscilloscope.',
+      mX2: 'Find the maximum of u_C, divide it by 1.414, then look for this value on each side. Δf₀ is the bandwidth measured for R = 0.',
+      dcv: 'CH1 and CH2: DC Coupling, same Scale, and whole traces on the screen. A cut trace makes the subtraction wrong.',
+      trm: 'Time base near 1 ms/div to see the plateaus. Trigger Menu, H5, F4: Holdoff near 5 ms, or source EXT with the AUX cable.',
+      mMo: 'Cursors, Type Voltage: one cursor on the 0 V of the trace (marker 2 or M), the other on its plateau. For V₂, enlarge the red trace and reduce the noise (Acquire, Average).',
+      mCo: 'First complete steps 5, 6 and 7: your three values of K are shown here.',
+    });
+    Object.assign(D.fr, {
+      cvA: 'Ajouter le point',
+      cv0: 'Aucun point pour le moment.',
+      cvX: 'Supprimer le point à',
+      cvC1: 'Tracer la courbe',
+      cvZo: 'Zoom',
+      cvP: 'Déphasage',
+      cvTh: 'Théorie',
+      cvZ: 'Tout effacer',
+      cvE: [
+        'Amplitude de e(t)',
+        "réglez d'abord e(t) = 0,4 V (10.8 Vpp sur l'afficheur du GBF), pour que tous les points soient comparables.",
+      ],
+      cvS: ['Signal', 'la courbe se relève en sinus.'],
+      cvR: ['Boîte R', 'mettez-la à 0, 100 ou 300 Ω pour cette courbe.'],
+      cvC: ['Montage', "le circuit de départ n'est plus en place. Revenez aux étapes 2 et 3."],
+      cvV: ['Point incomplet', "entrez la fréquence et l'amplitude lue à l'écran."],
+      cvOk: ['Point ajouté', '{f} kHz.'],
+      cvPh: [
+        'Point ajouté, retard à revoir',
+        'Δt se mesure entre deux passages par zéro montants, un sur CH1, le suivant sur CH2.',
+      ],
+      cv2x: ['Point à revoir, {f} kHz', "vous avez entré la tension crête à crête. L'amplitude en est la moitié."],
+      cvBd: ['Point à revoir, {f} kHz', "relisez le calibre de CH2 et vérifiez que le sommet est bien à l'écran."],
+      cvB2: [
+        'Point à revoir, {f} kHz',
+        "V₁ est juste, V₂ non. V₂ se lit sur la trace rouge, avec le calibre M ; CH1 et CH2 doivent rester entières à l'écran.",
+      ],
+      cvD: ['Exemple de relevé', 'voici ce que donnent des mesures bien réparties. À vous de refaire les vôtres.'],
+      cmH: ['Méthode', 'Expression'],
+      cmL: 'au labo',
+      cmR: [
+        ['Battements', '(F₂² − F₁²)/(F₂² + F₁²)'],
+        ['Tensions moyennes', '⟨V₂⟩/⟨V₁⟩'],
+        ['Modes propres', '(T₁² − T₂²)/(T₁² + T₂²)'],
+        ['Calcul théorique', 'C/(C + C₀)'],
+      ],
+    });
+    Object.assign(D.en, {
+      cvA: 'Add the point',
+      cv0: 'No point yet.',
+      cvX: 'Delete the point at',
+      cvC1: 'Draw the curve',
+      cvZo: 'Zoom',
+      cvP: 'Phase shift',
+      cvTh: 'Theory',
+      cvZ: 'Clear all',
+      cvE: [
+        'Amplitude of e(t)',
+        'first set e(t) = 0.4 V (10.8 Vpp on the generator display), so that all points can be compared.',
+      ],
+      cvS: ['Signal', 'the curve is measured with a sine wave.'],
+      cvR: ['Box R', 'set it to 0, 100 or 300 Ω for this curve.'],
+      cvC: ['Circuit', 'the initial circuit is no longer in place. Go back to steps 2 and 3.'],
+      cvV: ['Incomplete point', 'enter the frequency and the amplitude read on the screen.'],
+      cvOk: ['Point added', '{f} kHz.'],
+      cvPh: [
+        'Point added, check the delay',
+        'Δt is measured between two rising zero crossings, one on CH1, the next one on CH2.',
+      ],
+      cv2x: ['Point to check, {f} kHz', 'you entered the peak-to-peak voltage. The amplitude is half of it.'],
+      cvBd: ['Point to check, {f} kHz', 'read the CH2 scale again and make sure the peak is on the screen.'],
+      cvB2: [
+        'Point to check, {f} kHz',
+        'V₁ is right, V₂ is not. V₂ is read on the red trace, with scale M; CH1 and CH2 must stay entirely on the screen.',
+      ],
+      cvD: ['Sample readings', 'this is what well-spread measurements give. Now take your own.'],
+      cmH: ['Method', 'Expression'],
+      cmL: 'in the lab',
+      cmR: [
+        ['Beats', '(F₂² − F₁²)/(F₂² + F₁²)'],
+        ['Average voltages', '⟨V₂⟩/⟨V₁⟩'],
+        ['Normal modes', '(T₁² − T₂²)/(T₁² + T₂²)'],
+        ['Theoretical value', 'C/(C + C₀)'],
+      ],
+    });
+  }
+
   return D;
 })();

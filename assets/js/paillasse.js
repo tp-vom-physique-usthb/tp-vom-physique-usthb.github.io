@@ -102,6 +102,7 @@
     ok: {},
     see: {},
     an: {},
+    pts: {},
     fold: false,
   });
   function defs() {
@@ -2400,13 +2401,17 @@
     lvlT = performance.now() + 1600;
     say(t('pLvl', { v: loc(fV(S.trig.lvl * (S.ch[S.trig.src]?.probe || 1))) }));
   };
+  const bR = () => (isB() ? S.b.R : S.w.RV),
+    sR = (v) => {
+      if (isB()) {
+        S.b.R = v;
+        saveB();
+      } else S.w.RV = v;
+    };
   const dkn = (k) => {
     const p = 10 ** k,
-      q = () => Math.floor(S.b.R / p) % 10,
-      put = (v) => {
-        S.b.R += (v - q()) * p;
-        saveB();
-      };
+      q = () => Math.floor(bR() / p) % 10,
+      put = (v) => sR(bR() + (v - q()) * p);
     return {
       px: 12,
       ang: () => -135 + 30 * q(),
@@ -2959,20 +2964,28 @@
       $('mz').innerHTML = s;
     }
   }
+  const dcbV = () => {
+    $('dcl').textContent = t('H').dec[0];
+    const d = $('dcv');
+    d.setAttribute('aria-label', t('H').dec[0] + ' (Ω)');
+    if (document.activeElement !== d) d.value = bR();
+  };
   function board() {
     if (isB()) {
       boardB();
       return;
     }
-    const w = S.w,
-      b = JSON.stringify(w) + LANG + S.g.out + $('sch').clientWidth;
+    const w = S.w;
+    $('dcb').hidden = w.c !== 'rlc';
+    dcbV();
+    const b = JSON.stringify(w) + LANG + S.g.out + $('sch').clientWidth;
     if (b !== BK) {
       BK = b;
       sch();
       const k = [w.c, LANG].join();
       if (k !== PK) {
         PK = k;
-        let s = `<div class="pg" style="--n:${w.c === 'rc' || w.c === 'rlc' ? 2 : w.c === 'dir' ? 0 : 1}"><label>${t('wir')}<select id="wc">${opt(Object.entries(D[LANG].W), w.c)}</select></label>`;
+        let s = `<div class="pg" style="--n:${w.c === 'rc' ? 2 : w.c === 'dir' ? 0 : 1}"><label>${t('wir')}<select id="wc">${opt(Object.entries(D[LANG].W), w.c)}</select></label>`;
         if (w.c === 'load') s += `<label>${t('resL')}<input type="text" inputmode="decimal" id="wRL"></label>`;
         if (w.c === 'rc')
           s += `<label>${t('resL')}<input type="text" inputmode="decimal" id="wR"></label><label>${t('capa')}<select id="wC">${opt(
@@ -2990,7 +3003,6 @@
             ],
             w.L,
           )}</select></label>`;
-        if (w.c === 'rlc') s += `<label>${t('resV')}<input type="text" inputmode="decimal" id="wRV"></label>`;
         s += '</div><div class="pg q">';
         for (const i of [0, 1])
           s += `<label class="c${i + 1}s">${t('chOn', { c: i + 1 })}<select id="wp${i}">${opt(
@@ -3010,7 +3022,6 @@
       set('wc', w.c);
       set('wRL', loc(w.RL));
       set('wR', loc(w.R));
-      set('wRV', loc(w.RV));
       set('wL', w.L);
       set('wC', w.C);
       set('wp0', w.p[0]);
@@ -3062,7 +3073,6 @@
       if (v === null) return;
       if (i === 'wRL') w.RL = cl(v, 1, 1e6);
       if (i === 'wR') w.R = cl(v, 0, 1e6);
-      if (i === 'wRV') w.RV = cl(v, 0, 1e6);
     }
     if (isB()) saveB();
     ui();
@@ -3350,7 +3360,7 @@
     lcd();
     board();
     $('hl').hidden = !S.help;
-    $('dock').hidden = !isB() && !S.task;
+    $('dock').hidden = !isB() && !S.task && S.w.c !== 'rlc';
     $('prm').classList.toggle('b', isB());
     document.querySelectorAll('[data-out]').forEach((b) => b.classList.toggle('in', +b.dataset.out === g.out));
     $('goX').classList.toggle('in', S.w.ext);
@@ -3455,7 +3465,7 @@
     const q = (isB() && D[LANG].H2[id]) || D[LANG].H[id];
     if (!q || (isB() && id === 'plaq')) return;
     HID = id;
-    $('hl').classList.add('vu');
+    $('hl').classList.toggle('vu', id !== 'dec');
     clearTimeout(HLT);
     HLT = setTimeout(() => $('hl').classList.remove('vu'), 4500);
     $('hT').textContent = q[0] + (LANG === 'fr' ? ' :' : ':');
@@ -3796,7 +3806,7 @@
       );
     }
     // appareils, feuille et réglages : les fils les contournent
-    const ev = L.st ? [document.querySelector('.cmd')] : [$('scope'), $('gbf'), $('dock'), $('kit')],
+    const ev = L.st ? [document.querySelector('.cmd')] : [$('scope'), $('gbf'), $('dock'), $('cbe'), $('kit')],
       av = [];
     for (const e of ev) {
       const q = r(e);
@@ -4652,13 +4662,8 @@
     kits();
     meanB();
     const hasR = PARTS[S.tp].includes('R');
-    $('dcb').hidden = !hasR;
-    if (hasR) {
-      $('dcl').textContent = t('H').dec[0];
-      const d = $('dcv');
-      d.setAttribute('aria-label', t('H').dec[0] + ' (Ω)');
-      if (document.activeElement !== d) d.value = S.b.R;
-    }
+    if (!hasR) $('dcb').hidden = true;
+    dcbV();
     const pk = [S.tp === 'tp0', S.tp < 'tp3', LANG, 'b'].join();
     if (pk !== PK) {
       PK = pk;
@@ -4677,6 +4682,7 @@
     }
     if ($('wL') && document.activeElement !== $('wL')) $('wL').value = w.L;
     $('wx').checked = w.ext;
+    curveB();
     requestAnimationFrame(cables);
   }
   $('kit').addEventListener('click', (e) => {
@@ -4710,8 +4716,7 @@
   });
   $('dcv').addEventListener('input', (e) => {
     const v = parseInt(e.target.value.replace(/\s/g, ''), 10);
-    S.b.R = Number.isFinite(v) ? cl(v, 0, 9999) : 0;
-    saveB();
+    sR(Number.isFinite(v) ? cl(v, 0, 9999) : 0);
     ui();
     dirty = true;
   });
@@ -4805,7 +4810,7 @@
         }
         return a;
       };
-      return { f0: p / 1e3, df: (z(p, p * 3) - z(p, p * 0.02)) / 1e3 };
+      return { f0: p / 1e3, df: (z(p, p * 3) - z(p, p * 0.02)) / 1e3, v: b * e0() };
     };
   const sqr = () => S.g.fn === 'sq' && !S.g.sym,
     e04 = () => near(e0(), 0.4, 0.08) && Math.abs(goff()) < 0.08 * Math.max(gpp(), 0.1),
@@ -4867,6 +4872,7 @@
         go: 'c',
         c: 'load',
         sc: 'load',
+        rb: 1,
         hi: ['R100'],
         hm: 'mU',
         R: 100,
@@ -4880,6 +4886,7 @@
         ],
         kit: 'r',
         go: 'g',
+        rb: 1,
         hi: ['R1k', 'f4', 'tr2'],
         hm: 'mP',
         sc: 'rc',
@@ -4894,6 +4901,7 @@
       {
         ck: [() => sqr() && near(gf(), 100, 0.1), e04, Rq(0), trL(3, 45)],
         go: 'g',
+        rb: 1,
         hi: ['sq', 'e4', 'R0', 'tr1'],
         sc: 'rlc',
         R: 0,
@@ -4907,28 +4915,53 @@
           hd: -6,
         },
       },
+      { ck: [], an: [[() => rcT() - RTh() - RB, 0.25]], hm: 'mRc', sc: 'rlc', rb: 1 },
       {
-        ck: [],
+        ck: [Rq(0)],
         an: [
-          [() => 2 * Math.sqrt(LV[S.w.L] / C1) - RTh() - RB, 0.25],
           [() => rlF(0, C1).T, 0.035],
           [() => rlF(0, C1).D, 0.14],
+          [() => L1x() * 1e3, 0.09],
+          [() => (RTh() + RB) * kL('tp1'), 0.19],
+          [() => Math.PI / rlF(0, C1).D, 0.16],
         ],
+        hi: ['R0'],
         hm: 'mT',
         sc: 'rlc',
+        rb: 1,
+        R: 0,
+      },
+      {
+        ck: [() => fitG('rlc4').ok, Rq(0), () => pOK(1, 'C')],
+        an: [
+          [() => rlF(0, CX).T, 0.04],
+          [() => rlF(0, CX).D, 0.16],
+          [() => (CX * 1e9) / kL('tp1'), 0.1],
+          [() => (RTh() + RB) * kL('tp1'), 0.2],
+        ],
+        kit: 'g',
+        go: 'cs',
+        c: 'rlc4',
+        to: ['E', 'C'],
+        hi: [0, 'R0'],
+        hm: 'mCx',
+        sc: 'rlc4',
+        rb: 1,
+        R: 0,
       },
       {
         ck: [() => fitG('rlcx').ok, () => pOK(1, 'C')],
         an: [
           [() => rlF(RX, CX).T, 0.04],
           [() => rlF(RX, CX).D, 0.14],
-          [() => CX / C1, 0.08],
+          [() => (RTh() + RB + RX) * kL('tp1'), 0.17],
+          [() => RX * kL('tp1'), 0.2],
         ],
         kit: 'g',
         go: 'cs',
         c: 'rlcx',
         to: ['E', 'C'],
-        hm: 'mX',
+        hm: 'mRx',
         sc: 'rlcx',
       },
     ],
@@ -4939,6 +4972,7 @@
       {
         ck: [() => sin(), e04, Rq(0), trS],
         go: 'g',
+        rb: 1,
         hi: ['sin', 'e4', 'R0', 'tr2'],
         sc: 'rlc',
         R: 0,
@@ -4953,25 +4987,50 @@
       },
       {
         ck: [],
+        an: [0, 100, 300].flatMap((r) => [
+          [() => rlR(r, C1).f0, [0.025, 0.04, 0.08][(r / 100) | 0] || 0.08],
+          [() => rlR(r, C1).v, 0.07],
+        ]),
+        hm: 'mR3',
+        sc: 'rlc',
+        rb: 1,
+      },
+      {
+        ck: [() => cvN(0) >= 10 && cvW(0), () => cvN(1) >= 8 && cvW(1)],
+        go: 'v',
+        hi: ['mCv', 'mCv'],
+        sc: 'rlc',
+        rb: 1,
+        cv: 1,
+        cb: 1,
+      },
+      {
+        ck: [],
         an: [
-          [() => rlR(0, C1).f0, 0.025],
           [() => rlR(0, C1).df, 0.14],
           [() => rlR(100, C1).df, 0.12],
+          [() => rlR(0, C1).f0 / rlR(0, C1).df, 0.16],
+          [() => rlR(100, C1).f0 / rlR(100, C1).df, 0.14],
+          [() => L2x() * 1e3, 0.09],
         ],
-        hm: 'mF',
+        hm: 'mBp',
         sc: 'rlc',
+        rb: 1,
+        cb: 1,
       },
       {
         ck: [() => fitG('rlcx').ok, () => pOK(1, 'C')],
         an: [
           [() => rlR(RX, CX).f0, 0.035],
-          [() => rlR(RX, CX).df, 0.14],
+          [() => rlR(RX, CX).f0 / rlR(RX, CX).df, 0.15],
+          [() => RX * kL('tp2'), 0.2],
+          [() => (CX * 1e9) / kL('tp2'), 0.13],
         ],
         kit: 'g',
         go: 'cs',
         c: 'rlcx',
         to: ['E', 'C'],
-        hm: 'mF',
+        hm: 'mX2',
         sc: 'rlcx',
       },
     ],
@@ -5007,6 +5066,37 @@
         sc: 'tp3',
       },
       {
+        ck: [
+          () => mIs({ V2: 1 }),
+          () => S.ch.every((c) => c.coup === 'DC') && S.ch[0].vd === S.ch[1].vd && visC(0, 0.5) && visC(1, 0.4),
+          () => stbl() && nPer(1e-3) >= 3.4,
+        ],
+        an: [
+          [() => (1e3 * e0()) / (1 + KK), 0.07],
+          [() => (1e3 * e0() * KK) / (1 + KK), 0.18],
+          [() => KK, 0, 0.04],
+        ],
+        kit: 'r',
+        go: 's',
+        to: ['Y1', 'Y2'],
+        hi: ['mv2', 'dcv', 'trm'],
+        hm: 'mMo',
+        sc: 'tp3',
+        set: {
+          g: G3x(),
+          ch: [
+            { vd: 0.5, pos: 2.4 },
+            { vd: 0.5, pos: -1 },
+          ],
+          td: 1e-3,
+          hd: -6,
+          trig: { lvl: 0.6 },
+          ho: 5e-3,
+          math: { op: '−', vd: 0.1, pos: -3.2 },
+          acq: { avg: true, n: 2 },
+        },
+      },
+      {
         ck: [() => pOK(0, 'P'), () => mIs({ V0: 1 })],
         an: [
           [() => t1() * 1e3, 0.025],
@@ -5020,6 +5110,7 @@
         hm: 'mM',
         sc: 'tp3p',
       },
+      { ck: [() => okM()[4], () => okM()[5], () => okM()[6]], hi: ['mCo', 'mCo', 'mCo'], sc: 'tp3', tb: 1 },
     ],
     tp4: [
       sP,
@@ -5046,10 +5137,12 @@
           [() => 1e-3 / t1(), 0.025],
           [() => 1e-3 / t1() / Math.sqrt(1 - KK), 0.03],
           [() => 1e-3 / t2(), 0.025],
+          [() => KK, 0, 0.035],
         ],
         hm: 'mA',
         sc: 'tp3',
       },
+      { ck: [() => cvN(0) >= 15, () => cvW(0)], go: 'v', hi: ['mCv4', 'mCv4'], sc: 'tp3', cv: 1, cb: 1 },
       {
         ck: [() => fitG('tp3').ok && !near(ckN(), C0, 0.01)],
         hi: ['cup'],
@@ -5090,7 +5183,8 @@
     }
     return b?.[1];
   }
-  const curC = () => (S.tp < 'tp3' ? (curS().c === 'rlcx' || fitG('rlcx').ok ? 'rlcx' : 'rlc') : 'tp3');
+  const curC = () =>
+    S.tp < 'tp3' ? (/^rlc./.test(curS().c || '') ? curS().c : ['rlcx', 'rlc4'].find((c) => fitG(c).ok) || 'rlc') : 'tp3';
   // fils que poserait un bon élève à cette étape
   function solW(s) {
     const o = [];
@@ -5109,11 +5203,392 @@
     }
     return o;
   }
+  // L trouvée par l'étudiant : ses calculs suivants sont vérifiés avec sa propre valeur
+  const numA = (tp, i, j) => {
+      const x = parseFloat(
+        String(S.b.an[tp]?.[i]?.[j] ?? '')
+          .replace(',', '.')
+          .replace(/\s/g, ''),
+      );
+      return Number.isFinite(x) ? x : NaN;
+    },
+    okv = (x, y, r) => x > 0 && Math.abs(x / y - 1) <= r;
+  const rcT = () => 2 * Math.sqrt(LV[S.w.L] / C1),
+    L1x = () => {
+      const r = numA('tp1', 4, 0),
+        c = rcT() - RTh() - RB;
+      return (((okv(r, c, 0.26) ? r : c) + RTh()) * rlF(0, C1).T * 1e-3) / (4 * Math.PI);
+    },
+    L2x = () => {
+      const a = numA('tp2', 6, 0),
+        b = numA('tp2', 6, 1),
+        x = rlR(0, C1).df,
+        y = rlR(100, C1).df;
+      return 100 / (TAU * 1e3 * ((okv(b, y, 0.13) ? b : y) - (okv(a, x, 0.15) ? a : x)));
+    };
+  const kL = (tp) => {
+    const l = numA(tp, tp === 'tp1' ? 5 : 6, tp === 'tp1' ? 2 : 4) / 1e3,
+      L = LV[S.w.L];
+    return okv(l, L, 0.4) ? l / L : 1;
+  };
+
+  // ================= Courbes de résonance : mesures de l'étudiant, point par point =================
+  // un point : f (Hz), v (V) ; TP2 : r = R (Ω), t = retard (s) ou null ; TP4 : w = V₂ (V)
+  const CRS = [0, 100, 300],
+    pts = () => S.b.pts[S.tp] || (S.b.pts[S.tp] = []),
+    SCOL = ['#1d5fc4', '#0f7a43', '#a85400'];
+  // valeurs exactes : [amplitude, retard de phase en degrés] au TP2, [V₁, V₂] au TP4
+  const cvT = (f, r) => {
+    const w = TAU * f,
+      L = LV[S.w.L],
+      e = 0.4;
+    if (S.tp === 'tp2') {
+      const a = 1 - w * w * L * C1,
+        b = w * (RTh() + RB + r) * C1;
+      return [e / Math.hypot(a, b), (Math.atan2(b, a) * 180) / Math.PI];
+    }
+    // mailles : z1·i1 − zm·i2 = e et z2·i2 = zm·i1
+    const X = w * L - 1 / (w * C1) - 1 / (w * C0),
+      r1 = RTh() + RB,
+      m = 1 / (w * C0),
+      dr = r1 * RB - X * X + m * m,
+      di = X * (r1 + RB),
+      D = Math.hypot(dr, di);
+    return [(e * Math.hypot(RB, X)) / D / (w * C1), (e * m) / D / (w * C1)];
+  };
+  const cvG = (p) => {
+    const [a, b] = cvT(p.f, p.r);
+    if (S.tp === 'tp4')
+      return okv(p.v, a, 0.13) || Math.abs(p.v - a) < 0.012 ? Math.abs(p.w - b) < Math.max(0.15 * b, 0.015) : false;
+    return okv(p.v, a, 0.13);
+  };
+  const cvL = (k) =>
+      pts()
+        .filter((p) => S.tp === 'tp4' || p.r === CRS[k])
+        .sort((a, b) => a.f - b.f),
+    cvOK = (k) => cvL(k).filter((p, i, A) => cvG(p) && (!i || p.f / A[i - 1].f > 1.0015)),
+    cvN = (k) => cvOK(k).length;
+  // points bien répartis : de part et d'autre du maximum, et plusieurs tout près
+  const cvW = (k) => {
+    const A = cvOK(k).map((p) => p.f);
+    if (S.tp === 'tp4') {
+      const a = 1 / t1(),
+        b = 1 / t2(),
+        n = (x) => A.filter((f) => Math.abs(f / x - 1) < 0.035).length;
+      return (
+        n(a) >= 2 &&
+        n(b) >= 2 &&
+        A.some((f) => Math.abs(f * t1() * Math.sqrt(1 - KK) - 1) < 0.04) &&
+        A[0] <= 0.55 / t1() &&
+        A[A.length - 1] >= 1.8 / t1()
+      );
+    }
+    const q = rlR(CRS[k], C1),
+      f = q.f0 * 1e3,
+      d = q.df * 1e3;
+    return (
+      A.filter((x) => Math.abs(x - f) <= d * 0.75).length >= 3 &&
+      A.filter((x) => x < f - d * 0.75).length >= 2 &&
+      A.filter((x) => x > f + d * 0.75).length >= 2
+    );
+  };
+  let CVE = false,
+    CVM = null,
+    CBK = '';
+  const nfm = (x, d) => {
+      const s = x.toFixed(d);
+      return LANG === 'fr' ? s.replace('.', ',') : s;
+    },
+    sg3 = (x) => nfm(x, x >= 100 ? 0 : x >= 10 ? 1 : x >= 1 ? 2 : 3),
+    rdN = (v) => parseFloat(String(v).replace(',', '.').replace('−', '-').replace(/\s/g, ''));
+  function cvForm() {
+    const L = btx().cvf;
+    return `<div class="cvf">${L.map((l, i) => `<label><span>${sb(l)}</span><input type="text" inputmode="decimal" autocomplete="off" id="cv${i}"></label>`).join('')}<button class="btn pri" data-bb="ad">${t('cvA')}</button></div>`;
+  }
+  function cvTick() {
+    const e = $('cv0');
+    if (e && !CVE && document.activeElement !== e) {
+      const v = (gf() / 1e3).toPrecision(4);
+      if (e.dataset.v !== v) {
+        e.dataset.v = v;
+        e.value = LANG === 'fr' ? v.replace('.', ',') : v;
+      }
+    }
+  }
+  function cvAdd() {
+    const no = (k, a) => {
+        msg(k, a || {}, 'bad');
+      },
+      f = CVE ? rdN($('cv0').value) * 1e3 : gf(),
+      v = rdN($('cv1').value),
+      x = rdN($('cv2').value);
+    if (!e04()) return no('cvE');
+    if (!sin()) return no('cvS');
+    if (S.tp === 'tp2' && !CRS.includes(S.b.R)) return no('cvR');
+    if (S.tp === 'tp2' ? !fitG('rlc').ok : !(fitG('tp3').ok && near(ckN(), C0, 0.01))) return no('cvC');
+    if (!(f > 0) || !(v >= 0) || (S.tp === 'tp4' && !(x >= 0))) return no('cvV');
+    const p = S.tp === 'tp2' ? { f, v, r: S.b.R, t: x > 0 ? x * 1e-6 : null } : { f, v, w: x },
+      T = cvT(f, p.r),
+      same = (q) => q.r === p.r && Math.abs(q.f / f - 1) < 1e-4;
+    S.b.pts[S.tp] = pts().filter((q) => !same(q));
+    pts().push(p);
+    saveB();
+    $('cv1').value = $('cv2').value = '';
+    CVE = false;
+    $('cv0').dataset.v = '';
+    cvTick();
+    $('cv1').focus({ preventScroll: true });
+    curveB();
+    const g = cvG(p);
+    if (g && p.t && Math.abs(360 * f * p.t - T[1]) > 9) msg('cvPh', {}, 'bad');
+    else if (g) msg('cvOk', { f: nfm(f / 1e3, 2) }, 'ok');
+    else
+      msg(
+        okv(v, 2 * T[0], 0.1) ? 'cv2x' : S.tp === 'tp4' && (okv(v, T[0], 0.13) || Math.abs(v - T[0]) < 0.012) ? 'cvB2' : 'cvBd',
+        { f: nfm(f / 1e3, 2) },
+        'bad',
+      );
+  }
+  // points types, pour montrer le résultat attendu
+  function cvDemo() {
+    const A = [],
+      j = (x) => x * (1 + (Math.random() - 0.5) * 0.03),
+      r3 = (x) => +x.toPrecision(3);
+    if (S.tp === 'tp2') {
+      for (const [r, Q] of [
+        [0, [0.4, 0.62, 0.8, 0.9, 0.96, 0.985, 1, 1.015, 1.04, 1.1, 1.22, 1.5]],
+        [100, [0.4, 0.6, 0.75, 0.86, 0.94, 1, 1.08, 1.2, 1.4, 1.7]],
+      ]) {
+        const f0 = rlR(r, C1).f0 * 1e3;
+        for (const q of Q) {
+          const f = f0 * q,
+            T = cvT(f, r);
+          A.push({ f, v: r3(j(T[0])), r, t: +(T[1] / 360 / f).toPrecision(3) });
+        }
+      }
+      S.b.pts.tp2 = pts()
+        .filter((p) => p.r === 300)
+        .concat(A);
+    } else {
+      const a = 1 / t1(),
+        b = 1 / t2(),
+        m = a / Math.sqrt(1 - KK);
+      for (const f of [
+        a / 3,
+        a * 0.6,
+        a * 0.82,
+        a * 0.93,
+        a * 0.98,
+        a,
+        a * 1.02,
+        a * 1.06,
+        m,
+        b * 0.95,
+        b * 0.98,
+        b,
+        b * 1.02,
+        b * 1.07,
+        b * 1.2,
+        a * 1.9,
+        a * 3,
+      ]) {
+        const T = cvT(f);
+        A.push({ f, v: r3(j(T[0])), w: r3(j(T[1])) });
+      }
+      S.b.pts.tp4 = A;
+    }
+    S.b.cu = 1;
+    saveB();
+    curveB();
+  }
+  const nice = (x) => {
+    const p = 10 ** Math.floor(Math.log10(x)),
+      m = x / p;
+    return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * p;
+  };
+  // courbe lisse passant par les points, sans dépassement entre deux points
+  function lisse(P) {
+    const n = P.length;
+    if (n < 2) return '';
+    const d = [],
+      m = [];
+    for (let i = 0; i < n - 1; i++) d.push((P[i + 1][1] - P[i][1]) / (P[i + 1][0] - P[i][0] || 1e-9));
+    m[0] = d[0];
+    m[n - 1] = d[n - 2];
+    for (let i = 1; i < n - 1; i++) m[i] = d[i - 1] * d[i] <= 0 ? 0 : (2 * d[i - 1] * d[i]) / (d[i - 1] + d[i]);
+    let s = 'M' + P[0];
+    for (let i = 0; i < n - 1; i++) {
+      const h = (P[i + 1][0] - P[i][0]) / 3;
+      s += `C${P[i][0] + h} ${P[i][1] + m[i] * h} ${P[i + 1][0] - h} ${P[i + 1][1] - m[i + 1] * h} ${P[i + 1]}`;
+    }
+    return s;
+  }
+  function curveB() {
+    const E = $('cbe'),
+      s = isB() && curS();
+    if (!s || !s.cb) {
+      if (!E.hidden) {
+        E.hidden = true;
+        CBK = '';
+      }
+      return;
+    }
+    E.hidden = false;
+    const four = S.tp === 'tp4',
+      ph = !four && S.b.ph,
+      W = Math.max(280, Math.min(620, (E.clientWidth || 540) - (E.clientWidth > 480 ? 178 : 22))),
+      H = 258,
+      k = [S.tp, LANG, S.w.L, S.g.out, W, JSON.stringify(pts()), S.b.cu, ph, S.b.th, S.b.zo, okM()[5], s.cv].join();
+    if (k === CBK) return;
+    CBK = k;
+    const f1 = 1 / t1() / 1e3,
+      P = pts(),
+      ser = four
+        ? [
+            ['V₁', (p) => p.v, 0],
+            ['V₂', (p) => p.w, 1],
+          ]
+        : CRS.map((r, i) => ['R = ' + r + (r ? ' Ω' : ''), (p) => (ph ? (p.t ? 360 * p.f * p.t : null) : p.v), i]).filter(
+            (q, i) => i < 2 || P.some((p) => p.r === 300),
+          ),
+      col = (i) => (four ? ['#1d5fc4', '#c42a20'][i] : SCOL[i]);
+    const zo = S.b.zo;
+    let xa = zo ? (four ? 0.88 : 0.9) * f1 : 0,
+      xm = zo
+        ? four
+          ? 1.12 / t2() / 1e3
+          : 1.1 * f1
+        : Math.max(four ? 3.05 * f1 : 1.75 * f1, ...P.map((p) => (p.f / 1e3) * 1.02)),
+      ym = ph ? 180 : Math.max(four ? 1 : 1, ...P.map((p) => Math.max(p.v, p.w || 0) * 1.08));
+    const sx = nice((xm - xa) / (zo ? 5 : 6)),
+      sy = ph ? 30 : nice(ym / 5);
+    xa = Math.floor(xa / sx + 1e-6) * sx;
+    xm = Math.ceil(xm / sx - 1e-6) * sx;
+    ym = Math.ceil(ym / sy - 1e-6) * sy;
+    const l = 42,
+      t0 = 16,
+      pw = W - l - 12,
+      hh = H - t0 - 34,
+      x = (v) => l + ((v - xa) / (xm - xa)) * pw,
+      dn = (v) => v >= xa - 1e-9 && v <= xm + 1e-9,
+      y = (v) => t0 + hh - (v / ym) * hh,
+      o = [];
+    // papier millimétré : dix petits carreaux par graduation
+    let a = '',
+      b = '',
+      c = '';
+    const nx = Math.round((xm - xa) / sx),
+      ny = Math.round(ym / sy);
+    for (let i = 0; i <= nx * 10; i++) {
+      const d = `M${(l + (i * pw) / nx / 10).toFixed(1)} ${t0}V${t0 + hh}`;
+      i % 10 ? (i % 5 ? (a += d) : (b += d)) : (c += d);
+    }
+    for (let i = 0; i <= ny * 10; i++) {
+      const d = `M${l} ${(t0 + (i * hh) / ny / 10).toFixed(1)}H${l + pw}`;
+      i % 10 ? (i % 5 ? (a += d) : (b += d)) : (c += d);
+    }
+    o.push(
+      `<path d="${a}" class="g1"/><path d="${b}" class="g2"/><path d="${c}" class="g3"/><path d="M${l} ${t0 - 6}V${t0 + hh}H${l + pw + 6}" class="ax"/>`,
+    );
+    for (let i = 0; i <= nx; i++)
+      o.push(
+        `<text x="${x(xa + i * sx)}" y="${t0 + hh + 16}" text-anchor="middle">${nfm(xa + i * sx, sx < 0.1 ? 2 : sx < 1 ? 1 : sx % 1 ? 1 : 0)}</text>`,
+      );
+    for (let i = 0; i <= ny; i++)
+      o.push(
+        `<text x="${l - 6}" y="${y(i * sy) + 4.5}" text-anchor="end">${nfm(i * sy, sy < 0.1 ? 2 : sy < 1 ? 1 : sy % 1 ? 1 : 0)}</text>`,
+      );
+    o.push(
+      `<text x="${l + pw}" y="${H - 2}" text-anchor="end" class="un">f (kHz)</text><text x="${l + 7}" y="${t0 + 4}" class="un hal">${ph ? 'φ (°)' : four ? 'V₁, V₂ (V)' : 'V<tspan dy="3" font-size="11">C</tspan><tspan dy="-3"> (V)</tspan>'}</text>`,
+    );
+    for (const [, g, i] of ser) {
+      const A = (four ? cvL(0) : cvL(i)).filter((p) => g(p) !== null),
+        G = A.filter((p) => (ph ? Math.abs(g(p) - cvT(p.f, p.r)[1]) <= 9 : cvG(p))),
+        C = col(i);
+      if (S.b.th && okM()[5]) {
+        let d = '';
+        for (let q = 0; q <= 420; q++) {
+          const f = (xa + (xm - xa) * Math.max(xa ? 0 : 0.012, q / 420)) * 1e3,
+            T = cvT(f, CRS[i]),
+            v = four ? T[i] : T[ph ? 1 : 0];
+          d += (q ? 'L' : 'M') + x(f / 1e3).toFixed(1) + ' ' + Math.max(t0 - 4, y(v)).toFixed(1);
+        }
+        o.push(`<path d="${d}" fill="none" stroke="${C}" stroke-width="1.3" stroke-dasharray="5 4" clip-path="url(#cbc)"/>`);
+      }
+      if (S.b.cu && G.length > 3)
+        o.push(
+          `<path d="${lisse(G.map((p) => [+x(p.f / 1e3).toFixed(1), +y(g(p)).toFixed(1)]))}" fill="none" stroke="${C}" stroke-width="2.1" stroke-linejoin="round" clip-path="url(#cbc)"/>`,
+        );
+      // lecture de la bande passante : maximum divisé par racine de 2
+      if (!s.cv && !four && !ph && G.length > 3 && i < (zo ? 1 : 2)) {
+        const m = Math.max(...G.map(g)),
+          z = y(m / Math.SQRT2);
+        o.push(
+          `<path d="M${l} ${z}H${l + pw}" stroke="${C}" stroke-width="1.5" stroke-dasharray="2 3"/><text x="${l + pw - 3}" y="${z - 4}" text-anchor="end" class="hal" style="fill:${C}">V<tspan dy="3" font-size="10.500">max</tspan><tspan dy="-3">/√2, R = ${CRS[i]}</tspan></text>`,
+        );
+      }
+      for (const p of A) {
+        if (!dn(p.f / 1e3)) continue;
+        const X = x(p.f / 1e3),
+          Y = y(Math.min(ym, g(p))),
+          ok = G.includes(p);
+        o.push(
+          ok
+            ? `<path d="M${X - 5} ${Y}h10M${X} ${Y - 5}v10" stroke="${C}" stroke-width="2.2"/>`
+            : `<g><circle cx="${X}" cy="${Y}" r="6.5" fill="#fff" stroke="#d3322b" stroke-width="1.8"/><text x="${X}" y="${Y + 4.5}" text-anchor="middle" style="fill:#b3261e;font-weight:750;font-size:12px">?</text></g>`,
+        );
+      }
+    }
+    const rows = (four ? [0] : [0, 1, 2])
+      .flatMap((i) => {
+        const A = cvL(i);
+        return A.length
+          ? [
+              four ? '' : `<tr class="s"><th colspan="4" style="color:${col(i)}">R = ${CRS[i]}${i ? ' Ω' : ''}</th></tr>`,
+              ...A.map(
+                (p) =>
+                  `<tr${cvG(p) ? '' : ' class="no"'}><td>${nfm(p.f / 1e3, 2)}</td><td>${sg3(p.v)}</td><td>${four ? sg3(p.w) : p.t ? nfm(360 * p.f * p.t, 0) + '°' : ''}</td><td><button data-px="${P.indexOf(p)}" aria-label="${t('cvX')} ${nfm(p.f / 1e3, 2)} kHz">×</button></td></tr>`,
+              ),
+            ]
+          : [];
+      })
+      .join('');
+    E.innerHTML = `<div class="cbh"><h3>${sb(btx().cvt[ph ? 1 : 0])}</h3><span class="lg">${ser.map(([n, , i]) => `<i style="--c:${col(i)}">${n}</i>`).join('')}</span></div><div class="cbg"><svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${plain(sb(btx().cvt[ph ? 1 : 0]))}"><clipPath id="cbc"><rect x="${l}" y="${t0 - 6}" width="${pw + 4}" height="${hh + 7}"/></clipPath>${o.join('')}</svg><div class="cbt"><table><thead><tr><th>f</th><th>${four ? 'V₁' : 'V<sub>C</sub>'}</th><th>${four ? 'V₂' : 'φ'}</th><th></th></tr></thead><tbody>${rows || `<tr><td colspan="4" class="vd">${t('cv0')}</td></tr>`}</tbody></table></div></div>
+ <div class="cba"><button class="btn${S.b.cu ? ' on' : ''}" data-cb="cu" aria-pressed="${!!S.b.cu}">${t('cvC1')}</button><button class="btn${zo ? ' on' : ''}" data-cb="zo" aria-pressed="${!!zo}">${t('cvZo')}</button>${four ? '' : `<button class="btn${ph ? ' on' : ''}" data-cb="ph" aria-pressed="${!!ph}">${t('cvP')}</button>`}${okM()[5] ? `<button class="btn${S.b.th ? ' on' : ''}" data-cb="th" aria-pressed="${!!S.b.th}">${t('cvTh')}</button>` : ''}${P.length ? `<button class="btn fin" data-cb="rz">${t('cvZ')}</button>` : ''}</div>`;
+  }
+  $('cbe').addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    const d = b.dataset;
+    if (d.px !== undefined) S.b.pts[S.tp] = pts().filter((_, i) => i !== +d.px);
+    else if (d.cb === 'rz') {
+      CVM = pts();
+      S.b.pts[S.tp] = [];
+    } else S.b[d.cb] = S.b[d.cb] ? 0 : 1;
+    saveB();
+    curveB();
+    if (d.cb && d.cb !== 'rz') $('cbe').querySelector(`[data-cb=${d.cb}]`)?.focus();
+  });
+  // TP3 : les trois valeurs de K côte à côte
+  const cmpT = () =>
+    `<table class="cmp"><thead><tr><th>${t('cmH')[0]}</th><th>${t('cmH')[1]}</th><th>K</th></tr></thead><tbody>${t('cmR')
+      .map(([n, f], i) => {
+        const v = numA('tp3', 4 + i, 2);
+        return `<tr><td>${n}</td><td>${f}</td><td><b>${i > 2 ? t('cmL') : okM()[4 + i] && v > 0 ? nfm(v, 3) : '…'}</b></td></tr>`;
+      })
+      .join('')}</tbody></table>`;
+
   let ANI = 0;
   function showB() {
     if (LA) geo();
     const s = curS(),
       i = curI();
+    if (s.go === 'v') {
+      (S.b.see[S.tp] || (S.b.see[S.tp] = {}))[i] = 1;
+      cvDemo();
+      msg('cvD', {}, 'ok');
+      return;
+    }
     (S.b.see[S.tp] || (S.b.see[S.tp] = {}))[i] = 1;
     ARMB = null;
     if (s.R !== undefined) S.b.R = s.R;
@@ -5311,16 +5786,20 @@
       const an = S.b.an[S.tp]?.[n] || [],
         done = ok[n];
       $('bk').innerHTML =
-        `<div class="bk1"><h3 title="${T.ti}">${t('TP')[S.tp][0]}</h3><div class="pls" role="group">${T.st.map((q, i) => `<button data-bs="${i}" class="${i === n ? 'on ' : ''}${ok[i] ? (see[i] && ok[i] === 2 ? 'see' : 'ok') : ''}" aria-label="${i + 1}. ${plain(sb(q[0]))}"${i === n ? ' aria-current="step"' : ''}><i>${ok[i] ? (ok[i] === 2 ? '•' : '✓') : i + 1}</i><span>${sb(q[0])}</span></button>`).join('')}</div><div class="ba"><button class="btn bsb" data-bb="sc">${t('sch')}</button><button class="btn" data-bb="hi">${t('hnt')}</button>${s.go ? `<button class="btn" data-bb="so">${t('sho')}</button>` : ''}</div><button class="btn fo" data-bb="fo" aria-expanded="${!S.b.fold}" aria-label="${t(S.b.fold ? 'unfold' : 'fold')}" title="${t(S.b.fold ? 'unfold' : 'fold')}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 ${S.b.fold ? '10.5l5-5 5 5' : '5.5l5 5 5-5'}"/></svg></button></div><p class="bk2">${x[1]}</p><div class="bk3"><span id="bch" style="display:contents"></span>${x[3] ? x[3].map((l, j) => `<label${l.length > 13 ? ' class="w"' : ''}><span>${sb(l)}</span><input type="text" inputmode="decimal" autocomplete="off" value="${String(an[j] ?? '').replace(/["<>&]/g, '')}"></label>`).join('') + `<button class="btn pri" data-bb="ck">${t('chk')}</button>` : ''}${done && n < T.st.length - 1 ? `<button class="btn${x[3] ? '' : ' pri'}" data-bb="nx">${t('nxt')}</button>` : ''}</div><svg class="bsc" id="bsc" viewBox="0 0 268 132" role="img" aria-label="${t('sch')}"></svg><p class="ms ${MS[2]}" id="ms" aria-live="polite"><b>${MS[0]}</b> ${MS[1]}</p>`;
+        `<div class="bk1"><h3 title="${T.ti}">${t('TP')[S.tp][0]}</h3><div class="pls" role="group">${T.st.map((q, i) => `<button data-bs="${i}" class="${i === n ? 'on ' : ''}${ok[i] ? (see[i] && ok[i] === 2 ? 'see' : 'ok') : ''}" aria-label="${i + 1}. ${plain(sb(q[0]))}"${i === n ? ' aria-current="step"' : ''}><i>${ok[i] ? (ok[i] === 2 ? '•' : '✓') : i + 1}</i><span>${sb(q[0])}</span></button>`).join('')}</div><div class="ba"><button class="btn bsb" data-bb="sc">${t('sch')}</button><button class="btn" data-bb="hi">${t('hnt')}</button>${s.go ? `<button class="btn" data-bb="so">${t('sho')}</button>` : ''}</div><button class="btn fo" data-bb="fo" aria-expanded="${!S.b.fold}" aria-label="${t(S.b.fold ? 'unfold' : 'fold')}" title="${t(S.b.fold ? 'unfold' : 'fold')}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 ${S.b.fold ? '10.5l5-5 5 5' : '5.5l5 5 5-5'}"/></svg></button></div><p class="bk2">${/^<b>/.test(x[1]) ? '' : `<b>${sb(x[0])}.</b> `}${x[1]}</p>${s.tb ? cmpT() : ''}<div class="bk3"><span id="bch" style="display:contents"></span>${x[3] ? x[3].map((l, j) => `<label${l.length > 13 ? ' class="w"' : ''}><span>${sb(l)}</span><input type="text" inputmode="decimal" autocomplete="off" value="${String(an[j] ?? '').replace(/["<>&]/g, '')}"></label>`).join('') + `<button class="btn pri" data-bb="ck">${t('chk')}</button>` : ''}${s.cv ? cvForm() : ''}${done && n < T.st.length - 1 ? `<button class="btn${x[3] ? '' : ' pri'}" data-bb="nx">${t('nxt')}</button>` : ''}</div><svg class="bsc" id="bsc" viewBox="0 0 268 132" role="img" aria-label="${t('sch')}"></svg><p class="ms ${MS[2]}" id="ms" aria-live="polite"><b>${MS[0]}</b> ${MS[1]}</p>`;
       SCK = '';
       CHB = '';
+      CVE = false;
       $('dock').classList.toggle('min', S.b.fold);
+      $('dock').classList.toggle('cv', !!s.cv);
     }
     const c = [s.sc, LANG].join();
     if (c !== SCK) {
       SCK = c;
       $('bsc').innerHTML = sketch(s.sc);
     }
+    $('dcb').hidden = !s.rb;
+    curveB();
     tickB();
   }
   let CHB = '';
@@ -5330,6 +5809,7 @@
       ok = okM(),
       B = BST[S.tp];
     let ch = false;
+    cvTick();
     B.forEach((s, i) => {
       if (!ok[i] && !s.an && lives(s).every(Boolean) && (s.auto || i === n)) {
         ok[i] = (S.b.see[S.tp] || {})[i] ? 2 : 1;
@@ -5350,12 +5830,15 @@
         return;
       }
       dockB();
-      say2(t('stS', { n: n + 1 }) + '.', '', 'ok');
+      say2(t('stS', { n: n + 1 }) + '.', B.every((_, j) => ok[j]) ? t('don') : '', 'ok');
       return;
     }
     const L = btx().st[n][2] || [],
       r = lives(B[n]),
-      h = L.map((l, i) => `<span class="chip${r[i] ? ' y' : ''}">${r[i] ? '✓ ' : ''}${sb(l)}</span>`).join('');
+      h = L.map(
+        (l, i) =>
+          `<span class="chip${r[i] ? ' y' : ''}">${r[i] ? '✓ ' : ''}${sb(l).replace(/\{(\d)\}/, (_, q) => cvN(+q))}</span>`,
+      ).join('');
     if (h !== CHB) {
       CHB = h;
       $('bch').innerHTML = h;
@@ -5370,6 +5853,7 @@
     } else if (d.bb === 'hi') hintB();
     else if (d.bb === 'so') showB();
     else if (d.bb === 'ck') checkB();
+    else if (d.bb === 'ad') cvAdd();
     else if (d.bb === 'nx') goS(curI() + 1);
     else if (d.bb === 'fo') {
       S.b.fold = !S.b.fold;
@@ -5378,9 +5862,13 @@
     } else if (d.bb === 'sc') $('dock').classList.toggle('sc');
   });
   $('bk').addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' && e.target.matches('input')) checkB();
+    if (e.key === 'Enter' && e.target.matches('input')) e.target.closest('.cvf') ? cvAdd() : checkB();
   });
-  $('bk').addEventListener('input', () => {
+  $('bk').addEventListener('input', (e) => {
+    if (e.target.closest('.cvf')) {
+      if (e.target.id === 'cv0') CVE = e.target.value.trim() !== '';
+      return;
+    }
     (S.b.an[S.tp] || (S.b.an[S.tp] = {}))[curI()] = [...$('bk').querySelectorAll('.bk3 input')].map((e) => e.value);
     saveB();
   });
@@ -5485,14 +5973,15 @@
       T(118, 60, 'A', 'n');
       gd(104, 96);
     }
-    if (k === 'rlc' || k === 'rlcx') {
-      const x = k === 'rlcx',
-        q = x ? '<tspan dy="3" font-size="10">x</tspan>' : '';
+    if (k === 'rlc' || k === 'rlcx' || k === 'rlc4') {
+      const X = '<tspan dy="3" font-size="10">x</tspan>',
+        q = k === 'rlcx' ? X : '',
+        qc = k === 'rlc' ? '' : X;
       l('M30 44H222V104H30Z', V, 2.8);
       src(30, 74);
       r(98, 44, 'R' + q);
       L(160, 44, 'L');
-      c(222, 74, 'C' + q, 1);
+      c(222, 74, 'C' + qc, 1);
       tag(56, 44, 1);
       tag(222, 44, 2);
       gd(30, 104);
@@ -5525,7 +6014,7 @@
   // ================= Choix du TP et du mode =================
   const saveB = () => {
     try {
-      localStorage.setItem('osc-tp', JSON.stringify({ m: S.m, tp: S.tp, b: S.b, L: S.w.L }));
+      localStorage.setItem('osc-tp', JSON.stringify({ v: 2, m: S.m, tp: S.tp, b: S.b, L: S.w.L }));
     } catch (e) {}
   };
   const toTable = () => {
@@ -5631,7 +6120,14 @@
     }
     S.tp = d.tp;
     b.R = cl(Math.round(+d.b?.R || 0), 0, 9999);
-    for (const q of ['st', 'ok', 'see', 'an']) if (d.b?.[q] && typeof d.b[q] === 'object') b[q] = d.b[q];
+    if (d.v === 2) {
+      for (const q of ['st', 'ok', 'see', 'an']) if (d.b?.[q] && typeof d.b[q] === 'object') b[q] = d.b[q];
+      for (const k of ['tp2', 'tp4'])
+        b.pts[k] = (Array.isArray(d.b?.pts?.[k]) ? d.b.pts[k] : []).filter(
+          (p) => p && p.f > 0 && p.v >= 0 && (k === 'tp2' ? CRS.includes(p.r) : p.w >= 0),
+        );
+      for (const q of ['cu', 'ph', 'th', 'zo']) b[q] = d.b?.[q] ? 1 : 0;
+    }
     b.fold = !!d.b?.fold;
     S.b = b;
     S.b.sel = curS().kit || 'bs';

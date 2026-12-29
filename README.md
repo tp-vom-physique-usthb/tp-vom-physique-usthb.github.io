@@ -1,6 +1,6 @@
 # TP de VOM, Faculté de Physique, USTHB
 
-Paillasse virtuelle pour les TP de vibrations et ondes mécaniques (Physique 3) : les étudiants câblent eux-mêmes le montage, règlent le GBF et mesurent à l'oscilloscope. Site en français et en anglais, sans installation, sans compte et sans publicité.
+Paillasse virtuelle pour les TP de vibrations et oscillations (Physique 3) : les étudiants câblent eux-mêmes le montage, règlent le GBF et mesurent à l'oscilloscope. Site en français et en anglais, sans installation, sans compte et sans publicité.
 
 *English summary below.*
 
@@ -51,4 +51,4 @@ Le circuit réellement câblé est résolu par analyse nodale, harmonique par ha
 
 ## English summary
 
-Virtual bench for the vibrations and mechanical waves labs (Physics 3), Faculty of Physics, USTHB. Students wire the circuit themselves, set the function generator and measure on the oscilloscope. To publish: create a **public** repository named `tp-vom-physique-usthb.github.io` in the `tp-vom-physique-usthb` organisation, upload the content of this folder, then check **Settings > Pages** (*Deploy from a branch*, `main`, `/ (root)`). Component values are deliberately different from those of the lab and are never displayed.
+Virtual bench for the vibrations and oscillations labs (Physics 3), Faculty of Physics, USTHB. Students wire the circuit themselves, set the function generator and measure on the oscilloscope. To publish: create a **public** repository named `tp-vom-physique-usthb.github.io` in the `tp-vom-physique-usthb` organisation, upload the content of this folder, then check **Settings > Pages** (*Deploy from a branch*, `main`, `/ (root)`). Component values are deliberately different from those of the lab and are never displayed.
