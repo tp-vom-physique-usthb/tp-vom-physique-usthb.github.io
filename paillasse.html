@@ -6,20 +6,21 @@
 <title data-fr="La paillasse, TP de VOM, USTHB" data-en="The bench, VOM labs, USTHB">La paillasse, TP de VOM, USTHB</title>
 <meta name="description" content="Câblez les montages des TP0 à TP4 avec des fils, réglez le GBF et mesurez à l'oscilloscope. / Wire the circuits of Labs 0 to 4, set the generator and measure on the oscilloscope.">
 <link rel="icon" href="assets/img/icone.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/polices.css">
-<link rel="stylesheet" href="assets/css/site.css">
-<link rel="stylesheet" href="assets/css/paillasse.css?v=2">
-<script src="assets/js/langue.js"></script>
+<link rel="stylesheet" href="assets/css/polices.css?v=5">
+<link rel="stylesheet" href="assets/css/site.css?v=5">
+<link rel="stylesheet" href="assets/css/paillasse.css?v=5">
+<script src="assets/js/langue.js?v=5"></script>
 </head>
 <body class="poste">
 <header class="barre">
-  <a class="marque" href="index.html"><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#b9d6cb"/><path d="M15 15C15 24 24 20 24 30" fill="none" stroke="#d3322b" stroke-width="4.5"/><circle cx="15" cy="13" r="8.5" fill="#d3322b" stroke="#14213d" stroke-width="2"/><circle cx="15" cy="13" r="3" fill="#14213d"/></svg><span>TP de VOM<small>USTHB</small></span></a>
+  <a class="marque" href="index.html"><img src="assets/img/logo-usthb.png" width="147" height="140" alt="USTHB"><span>TP de VOM<small><span lang="fr">Physique 3</span><span lang="en">Physics 3</span></small></span></a>
   <div class="tps" id="tps" role="group"></div>
   <div class="mod" id="mod" role="group"><button data-mod="b"><span data-k="mB"></span></button><button data-mod="w"><span data-k="mW"></span></button></div>
   <nav class="liens"><a href="guide.html"><span lang="fr">Mode d'emploi</span><span lang="en">User guide</span></a><a href="exercices.html"><span lang="fr">Exercices</span><span lang="en">Exercises</span></a></nav>
   <button class="gde" id="gde" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 2H2v5M13 2h5v5M7 18H2v-5M13 18h5v-5"/></svg><span data-k="gde"></span></button>
   <div class="lang"><button data-l="fr" aria-label="Français">FR</button><button data-l="en" aria-label="English">EN</button></div>
 </header>
+<nav class="etp" id="etp" aria-label="Étapes du TP" hidden><ol class="tabs" id="etl"></ol></nav>
 
 <main class="bench">
 <h1 class="sr"><span lang="fr">Paillasse virtuelle : montage, GBF et oscilloscope</span><span lang="en">Virtual bench: circuit, generator and oscilloscope</span></h1>
@@ -52,7 +53,7 @@
         <span class="kl">Position</span><div class="knob p" style="--c:var(--c2)" data-knob="pos1" data-h="pos1"><i></i></div>
         <span class="kl">Scale <small>V/div</small></span><div class="knob lg" style="--c:var(--c2)" data-knob="vd1" data-h="vd1"><i></i></div><span class="lr"><span>V</span><span>mV</span></span></div>
     </div>
-    <div class="zn mz1"><h4 data-k="zC"></h4><button class="key mk" data-act="math">Math</button><div class="knob p md" style="--c:#ff9b73" data-knob="multi" data-h="multi"><i></i></div><span class="kl" data-k="mk2"></span></div>
+    <div class="zn mz1"><h4 data-k="zC"></h4><button class="key mk" data-act="math">Math</button><div class="knob p md" style="--c:var(--braise)" data-knob="multi" data-h="multi"><i></i></div><span class="kl" data-k="mk2"></span></div>
     <div class="zn tz"><h4>Horizontal <small data-k="zH"></small></h4>
       <div class="it"><span class="kl">Position</span><div class="knob p" style="--c:#fff" data-knob="hpos" data-h="hpos"><i></i></div></div>
       <button class="key" data-act="hor">Zoom</button>
@@ -109,8 +110,12 @@
 </div>
 <button class="pip lf" id="pip" hidden><canvas id="pc" aria-hidden="true"></canvas></button>
 </main>
-<footer class="pied"><p data-k="src"></p></footer>
-<script src="assets/js/textes.js?v=3"></script>
-<script src="assets/js/paillasse.js?v=2"></script>
+<footer class="pied">
+  <img src="assets/img/logo-usthb.png" width="147" height="140" alt="Université des sciences et de la technologie Houari Boumediene">
+  <div><p><b><span lang="fr">Faculté de Physique, USTHB.</span><span lang="en">Faculty of Physics, USTHB.</span></b> <span lang="fr">Travaux pratiques de Physique 3, vibrations et oscillations.</span><span lang="en">Physics 3 laboratory sessions, vibrations and oscillations.</span></p>
+  <p data-k="src"></p></div>
+</footer>
+<script src="assets/js/textes.js?v=5"></script>
+<script src="assets/js/paillasse.js?v=5"></script>
 </body>
 </html>

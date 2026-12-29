@@ -109,9 +109,9 @@
       Object.assign(this.o, o);
       this.trace();
     }
-    txt(s, x, y, c = '#e4f1ec', a = 'left', p = 400, f = this.fs) {
+    txt(s, x, y, c = '#e8ecf3', a = 'left', p = 400, f = this.fs) {
       const q = this.x;
-      q.font = p + ' ' + f + 'px B612,"Sofia Sans",monospace';
+      q.font = p + ' ' + f + 'px B612,"Zilla Slab",monospace';
       q.textAlign = a;
       q.fillStyle = c;
       q.fillText(s, x, y);
@@ -134,18 +134,18 @@
         o = this.o,
         { x0, y0, gw, gh, gx, gy, cx, cy, nx, ny } = this;
       if (!this.w || !o.v) return;
-      q.fillStyle = '#06181a';
+      q.fillStyle = '#0a1630';
       q.fillRect(0, 0, this.w, this.h);
       q.save();
       q.translate(cx, cy);
       q.rotate(-0.3);
       q.textAlign = 'center';
-      q.fillStyle = 'rgba(190,232,220,.12)';
-      q.font = '700 ' + borne(gw / 20, 13, 38) + 'px "Sofia Sans Semi Condensed",sans-serif';
+      q.fillStyle = 'rgba(190,210,245,.13)';
+      q.font = '700 ' + borne(gw / 20, 13, 38) + 'px "Zilla Slab",serif';
       q.fillText('USTHB  Faculty of Physics', 0, gw / 60);
       q.restore();
       q.lineWidth = 1;
-      q.strokeStyle = 'rgba(150,205,195,.28)';
+      q.strokeStyle = 'rgba(150,178,225,.30)';
       for (let i = 1; i < nx; i++) {
         const x = Math.round(x0 + i * gx) + 0.5;
         this.lig(x, y0, x, y0 + gh);
@@ -154,7 +154,7 @@
         const y = Math.round(y0 + j * gy) + 0.5;
         this.lig(x0, y, x0 + gw, y);
       }
-      q.fillStyle = '#cfe3dd';
+      q.fillStyle = '#cdd9ee';
       for (let i = 1; i < nx * 5; i++) {
         const x = x0 + (i * gx) / 5;
         q.fillRect(x - 0.5, cy - 1, 1, 2);
@@ -167,7 +167,7 @@
         q.fillRect(x0, y - 0.5, j % 5 ? 3 : 5, 1);
         q.fillRect(x0 + gw - (j % 5 ? 3 : 5), y - 0.5, j % 5 ? 3 : 5, 1);
       }
-      q.strokeStyle = '#9dbdb6';
+      q.strokeStyle = '#8fa6cc';
       q.strokeRect(x0 + 0.5, y0 + 0.5, gw - 1, gh - 1);
       q.save();
       q.beginPath();
@@ -221,13 +221,13 @@
           q.lineTo(x0 - 6, y + h);
           q.lineTo(x0 - 15, y + h);
           q.fill();
-          this.txt(v.n, x0 - 10, y + 4, '#06181a', 'center', 700, 10.5);
+          this.txt(v.n, x0 - 10, y + 4, '#0a1630', 'center', 700, 10.5);
         });
       const yh = y0 - 9,
         yb = y0 + gh + this.fs + 6;
       if (o.haut) {
         this.txt(o.haut[0] || '', x0, yh);
-        this.txt(o.haut[1] || '', x0 + gw, yh, '#8fbdb2', 'right');
+        this.txt(o.haut[1] || '', x0 + gw, yh, '#9db2d6', 'right');
       }
       if (o.bas) {
         let x = x0;

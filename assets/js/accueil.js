@@ -144,9 +144,9 @@
           : Math.min(Math.max(o.clientHeight - 22, b[1] + 30), Math.max(a[1], b[1]) + 30 + d * 0.04);
     const c = `M${a[0]} ${a[1] + 30}C${a[0]} ${y + 16} ${a[0] + d * 0.12} ${y + 10} ${(a[0] + b[0]) / 2} ${y + 10}S${b[0]} ${y + 14} ${b[0]} ${b[1] + 30}`,
       f = (x, y) =>
-        `<g transform="translate(${x} ${y})"><rect x="-7.5" y="6" width="15" height="30" rx="6" fill="#d3322b" stroke="#14213d" stroke-width="1.7"/><path d="M-7 18h14M-7 23h14M-7 28h14" stroke="rgba(20,33,61,.45)" stroke-width="1.6"/><circle r="12.5" fill="#d3322b" stroke="#14213d" stroke-width="1.8"/><circle r="7" fill="#ff8f86"/><circle r="3.6" fill="#14213d"/></g>`;
+        `<g transform="translate(${x} ${y})"><rect x="-7.5" y="6" width="15" height="30" rx="6" fill="#c8352b" stroke="#17386b" stroke-width="1.7"/><path d="M-7 18h14M-7 23h14M-7 28h14" stroke="rgba(23,56,107,.55)" stroke-width="1.6"/><circle r="12.5" fill="#c8352b" stroke="#17386b" stroke-width="1.8"/><circle r="7" fill="#ff8f86"/><circle r="3.6" fill="#17386b"/></g>`;
     $('cordon').innerHTML =
-      `<path d="${c}" fill="none" stroke="rgba(20,33,61,.18)" stroke-width="8" transform="translate(3 7)"/><path d="${c}" fill="none" stroke="#14213d" stroke-width="9" stroke-linecap="round"/><path d="${c}" fill="none" stroke="#d3322b" stroke-width="6" stroke-linecap="round"/><path d="${c}" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.5" transform="translate(-1.2 -1)"/>` +
+      `<path d="${c}" fill="none" stroke="#17386b" stroke-width="9" stroke-linecap="round"/><path d="${c}" fill="none" stroke="#c8352b" stroke-width="6" stroke-linecap="round"/><path d="${c}" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.5" transform="translate(-1.2 -1)"/>` +
       f(...a) +
       f(...b);
     $('prise').style.transform = `translate(${b[0]}px,${b[1]}px)`;
@@ -266,9 +266,9 @@
         const x = W - 22,
           d = `M22 ${y}C${W * 0.3} ${y + (k ? -15 : 15)} ${W * 0.66} ${y + (k ? 15 : -15)} ${x} ${y}`,
           f = (x, s) =>
-            `<g transform="translate(${x} ${y}) scale(${s} 1)"><rect x="4" y="-6.500" width="30" height="13" rx="5.500" fill="${c}" stroke="#14213d" stroke-width="1.6"/><path d="M15 -6v12M20 -6v12M25 -6v12" stroke="rgba(20,33,61,.45)" stroke-width="1.5"/><circle r="11" fill="${c}" stroke="#14213d" stroke-width="1.7"/><circle r="6" fill="rgba(255,255,255,.45)"/><circle r="3.200" fill="#14213d"/></g>`;
+            `<g transform="translate(${x} ${y}) scale(${s} 1)"><rect x="4" y="-6.500" width="30" height="13" rx="5.500" fill="${c}" stroke="#17386b" stroke-width="1.6"/><path d="M15 -6v12M20 -6v12M25 -6v12" stroke="rgba(23,56,107,.55)" stroke-width="1.5"/><circle r="11" fill="${c}" stroke="#17386b" stroke-width="1.7"/><circle r="6" fill="rgba(255,255,255,.45)"/><circle r="3.200" fill="#17386b"/></g>`;
         return (
-          `<path d="${d}" fill="none" stroke="rgba(20,33,61,.16)" stroke-width="7" transform="translate(2 6)"/><path d="${d}" fill="none" stroke="#14213d" stroke-width="8"/><path d="${d}" fill="none" stroke="${c}" stroke-width="5.200"/><path d="${d}" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.300" transform="translate(0 -1.300)"/>` +
+          `<path d="${d}" fill="none" stroke="#17386b" stroke-width="8"/><path d="${d}" fill="none" stroke="${c}" stroke-width="5.200"/><path d="${d}" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.300" transform="translate(0 -1.300)"/>` +
           f(14, 1) +
           f(W - 14, -1)
         );

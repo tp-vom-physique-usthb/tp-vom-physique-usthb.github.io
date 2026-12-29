@@ -1,23 +1,25 @@
 /* TP de VOM, USTHB. Couleurs, texte et éléments communs à toutes les pages.
-   Les couleurs viennent de la salle : carrelage blanc, émail vert d'eau, encre, et les cinq fils du montage. */
+   Charte de la faculté : encre bleue, stylo rouge, Zilla Slab, traits de 2 px, coins droits, ni ombre ni dégradé.
+   Le papier millimétré de la charte est remplacé par l'écran de l'oscilloscope et son réticule. */
 :root {
-  --carreau: #f6f9f8;
-  --joint: #d5e0dd;
-  --blanc: #fff;
-  --encre: #14213d;
-  --encre2: #4b5975;
-  --email: #b9d6cb;
-  --email2: #a3c7b9;
-  --email3: #6d9a89;
-  --rouge: #d3322b;
-  --bleu: #1d5fc4;
-  --vert: #168a4a;
-  --noir: #20272c;
-  --jaune: #ffd92e;
-  --ecran: #06181a;
-  --txt: 'Sofia Sans', 'VOM Symboles', system-ui, sans-serif;
-  --tit: 'Sofia Sans Semi Condensed', 'Sofia Sans', 'VOM Symboles', system-ui, sans-serif;
-  --lcd: B612, 'Sofia Sans', 'VOM Symboles', monospace;
+  --page: #fff;
+  --texte: #1b2a41;
+  --doux: #52607a;
+  --encre: #17386b;
+  --filet: #c9d0dc;
+  --stylo: #b3261e;
+  --juste: #1c6b3a;
+  --signal: #e07b00;
+  --braise: #ffb08a;
+  --bleu: #1a62b0;
+  --fil: #c8352b; /* le fil rouge du montage */
+  --app1: #e3ebf6; /* façade de l'oscilloscope : encre délavée */
+  --app2: #fbeade; /* façade du GBF : braise délavée */
+  --clair: #f1f5fb;
+  --chassis: #10213f;
+  --ecran: #0a1630;
+  --txt: 'Zilla Slab', 'Slab Grec', 'VOM Symboles', B612, Rockwell, Georgia, serif;
+  --lcd: B612, 'Zilla Slab', 'VOM Symboles', monospace;
   --mat: 'STIX Two Text', 'Times New Roman', serif;
   color-scheme: light;
 }
@@ -31,9 +33,9 @@ html {
 }
 body {
   margin: 0;
-  background: var(--carreau);
-  color: var(--encre);
-  font: 400 17px/1.5 var(--txt);
+  background: var(--page);
+  color: var(--texte);
+  font: 400 19px/1.45 var(--txt);
   overflow-x: clip;
 }
 h1,
@@ -50,21 +52,27 @@ h1,
 h2,
 h3,
 h4 {
-  font-family: var(--tit);
-  font-weight: 750;
-  line-height: 1.08;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--encre);
   text-wrap: balance;
 }
 button {
   font: inherit;
   color: inherit;
   cursor: pointer;
+  border-radius: 0;
 }
 a {
-  color: inherit;
+  color: var(--encre);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 2px;
+}
+a:hover {
+  color: var(--stylo);
 }
 :focus-visible {
-  outline: 3px solid #ff8a1f;
+  outline: 3px solid var(--signal);
   outline-offset: 2px;
 }
 [hidden] {
@@ -77,12 +85,12 @@ html[lang='en'] [lang='fr'] {
 .f {
   font-family: var(--mat);
   font-style: italic;
-  font-size: 1.04em;
+  font-size: 1.03em;
 }
 sub,
 sup {
   line-height: 0;
-  font-size: 0.72em;
+  font-size: 0.7em;
 }
 .sr {
   position: absolute;
@@ -93,138 +101,207 @@ sup {
   white-space: nowrap;
 }
 
-/* barre du haut */
+/* en-tête : toujours blanc, pour respecter le logo */
 .barre {
   display: flex;
   align-items: center;
-  gap: 8px 26px;
-  padding: 0 max(16px, calc((100vw - 1280px) / 2));
-  min-height: 56px;
-  background: var(--blanc);
-  border-bottom: 1px solid var(--joint);
-  font-family: var(--tit);
+  gap: 4px 26px;
+  padding: 7px max(24px, calc((100vw - 1248px) / 2));
+  background: #fff;
+  border-bottom: 2px solid var(--encre);
 }
 .marque {
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-weight: 800;
-  font-size: 22px;
-  line-height: 1;
+  gap: 13px;
+  font-weight: 700;
+  font-size: 23px;
+  line-height: 1.05;
   text-decoration: none;
   white-space: nowrap;
 }
-.marque svg {
-  width: 30px;
-  height: 30px;
+.marque img {
+  height: 54px;
+  width: auto;
   flex: none;
+}
+.marque:hover {
+  color: var(--encre);
 }
 .marque small {
   display: block;
-  font: 500 13.5px/1.1 var(--tit);
-  color: var(--encre2);
-  margin-top: 3px;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--texte);
+  margin-top: 2px;
 }
 .liens {
   display: flex;
-  gap: 4px 22px;
+  gap: 0 22px;
   margin-left: auto;
   font-weight: 600;
-  font-size: 17px;
 }
 .liens a {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
   text-decoration: none;
-  padding: 16px 0 13px;
-  border-bottom: 3px solid transparent;
   white-space: nowrap;
-}
-.liens a:hover {
-  border-color: var(--email3);
+  border-block: 3px solid transparent;
 }
 .liens a[aria-current] {
-  border-color: var(--rouge);
+  border-bottom-color: var(--stylo);
 }
 .lang {
   display: flex;
-  gap: 2px;
-  font-weight: 700;
-  font-size: 15px;
+  border: 2px solid var(--encre);
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--encre);
 }
 .lang button {
   border: 0;
-  background: none;
+  background: #fff;
   min-width: 40px;
-  min-height: 40px;
-  border-radius: 5px;
-  color: var(--encre2);
+  min-height: 36px;
+  padding: 0;
 }
 .lang button:hover {
-  background: var(--joint);
+  color: var(--stylo);
 }
 .lang button.on {
   background: var(--encre);
   color: #fff;
 }
+
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 44px;
-  padding: 8px 18px;
-  border-radius: 6px;
-  border: 1.5px solid var(--encre);
-  background: var(--blanc);
-  font: 650 17px/1.15 var(--tit);
+  min-height: 46px;
+  padding: 6px 17px;
+  border: 2px solid var(--encre);
+  background: #fff;
+  font: 600 19px/1.15 var(--txt);
   text-decoration: none;
   color: var(--encre);
 }
 .btn:hover {
-  background: #e8f1ee;
+  border-color: var(--stylo);
+  color: var(--stylo);
 }
 .btn.pri {
   background: var(--encre);
   color: #fff;
 }
 .btn.pri:hover {
-  background: #263a66;
+  background: var(--stylo);
+}
+.btn.help {
+  border-style: dashed;
+}
+
+/* onglets numérotés */
+.tabs {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tabs li {
+  flex: none;
+}
+.tabs button {
+  min-height: 46px;
+  padding: 5px 12px 0;
+  border: 0;
+  border-bottom: 5px solid transparent;
+  background: none;
+  font: 600 18px/1.1 var(--txt);
+  white-space: nowrap;
+  color: var(--doux);
+}
+.tabs button:hover {
+  color: var(--stylo);
+}
+.tabs button b {
+  font-weight: 700;
+}
+.tabs .on {
+  color: var(--encre);
+  border-bottom-color: var(--stylo);
+}
+.tabs i {
+  font-style: normal;
+  color: var(--juste);
+}
+.tabs .see i {
+  color: var(--signal);
 }
 
 /* bas de page */
 .pied {
-  padding: 34px max(16px, calc((100vw - 1280px) / 2)) 44px;
-  background: var(--encre);
-  color: #dfe8ee;
-  font-size: 15.5px;
-  line-height: 1.5;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0 28px;
+  align-items: center;
+  padding: 26px max(24px, calc((100vw - 1248px) / 2)) 32px;
+  border-top: 2px solid var(--encre);
+  background: #fff;
+  font-size: 17px;
+  line-height: 1.4;
+}
+.pied img {
+  height: 92px;
+  width: auto;
 }
 .pied p {
-  max-width: 82ch;
+  max-width: 88ch;
 }
 .pied p + p {
-  margin-top: 10px;
+  margin-top: 7px;
+  color: var(--doux);
 }
 .pied b {
-  color: #fff;
+  color: var(--encre);
 }
 @media (max-width: 760px) {
   .barre {
     flex-wrap: wrap;
-    padding: 8px 14px 0;
-    gap: 2px 16px;
+    padding: 7px 14px 0;
+    gap: 0 16px;
+  }
+  .marque img {
+    height: 46px;
   }
   .liens {
     order: 3;
     width: 100%;
     margin: 0;
-    gap: 20px;
+    gap: 22px;
     overflow-x: auto;
   }
   .liens a {
-    padding: 9px 0 8px;
+    min-height: 44px;
   }
   .lang {
     margin-left: auto;
+  }
+  .lang button {
+    min-height: 40px;
+  }
+  .pied {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    padding: 24px 14px 32px;
+  }
+}
+@media (max-width: 480px) {
+  .marque small {
+    display: none !important;
   }
 }
 @media (prefers-reduced-motion: reduce) {

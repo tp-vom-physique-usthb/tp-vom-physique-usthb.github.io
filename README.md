@@ -19,6 +19,7 @@ Pour essayer sans internet, double-cliquez sur `index.html`.
 | --- | --- |
 | `/` | l'accueil |
 | `/paillasse.html?tp=tp0` à `?tp=tp4` | la paillasse, sur le TP choisi, montage à câbler |
+| `/paillasse.html?tp=tp1&etape=5` | une étape précise d'un TP |
 | `/guide.html` | le mode d'emploi de l'oscilloscope et du GBF |
 | `/guide.html#xy` | une leçon précise : `ecran`, `volts`, `temps`, `position`, `couplage`, `synchro`, `curseurs`, `math`, `xy`, `gbf` |
 | `/exercices.html` | les 24 exercices corrigés |
@@ -33,6 +34,7 @@ Pour essayer sans internet, double-cliquez sur `index.html`.
 | `assets/js/paillasse.js` | le simulateur : circuits, oscilloscope, GBF, câblage |
 | `assets/js/signaux.js` | les petits écrans de l'accueil et du mode d'emploi |
 | `assets/css/site.css` | les couleurs et les polices communes |
+| `assets/img/logo-usthb.png` | le logo de l'en-tête et du bas de page |
 | `assets/img/filigrane.svg` | le filigrane « USTHB Faculty of Physics » |
 
 **Valeurs des composants.** Elles sont volontairement différentes de celles du labo et n'apparaissent jamais à l'écran. Pour les changer, cherchez `Composants d'entraînement` dans `assets/js/paillasse.js` : les réponses attendues se recalculent toutes seules. Attention, une personne qui ouvre le code source peut les y lire.
@@ -45,7 +47,9 @@ Le circuit réellement câblé est résolu par analyse nodale, harmonique par ha
 
 - Le GBF et l'oscilloscope ont été dessinés pour ce site. Ils ne portent aucune marque et ne reproduisent la façade d'aucun modèle du commerce.
 - La progression de l'étudiant reste dans son navigateur. Le site n'envoie rien et ne charge rien depuis un autre serveur.
-- Polices Sofia Sans, B612 et STIX Two, sous licence SIL OFL : voir `assets/fonts/LICENCES.txt`.
+- Couleurs, traits et typographie suivent la charte « encre bleue, stylo rouge » des TP de la faculté. Le papier millimétré y est remplacé par l'écran de l'oscilloscope et son réticule.
+- Le logo de l'USTHB (`assets/img/logo-usthb.png`) appartient à l'université.
+- Polices Zilla Slab, B612 et STIX Two (SIL OFL) et Roboto Slab (Apache 2.0) : voir `assets/fonts/LICENCES.txt`.
 
 ---
 

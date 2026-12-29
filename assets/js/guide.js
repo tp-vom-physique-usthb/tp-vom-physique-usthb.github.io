@@ -42,7 +42,7 @@
           vd: [q.x0 + f * 6.6, yb - f - 3, f * 15.8, f + 9],
         }[z];
       const x = q.x;
-      x.strokeStyle = '#ff8a1f';
+      x.strokeStyle = '#e07b00';
       x.lineWidth = 3;
       x.strokeRect(...Z);
       x.fillStyle = 'rgba(255,138,31,.2)';
@@ -62,7 +62,7 @@
           const x = q.x,
             a = q.X(-3);
           x.strokeStyle = C1;
-          x.fillStyle = '#06181a';
+          x.fillStyle = '#0a1630';
           x.lineWidth = 1.7;
           x.beginPath();
           x.moveTo(a - 7, q.y0 + 2);
@@ -192,7 +192,7 @@
           const a = borne(q.X(h), q.x0 + 8, q.x0 + q.gw - 8),
             x = q.x;
           x.strokeStyle = C1;
-          x.fillStyle = '#06181a';
+          x.fillStyle = '#0a1630';
           x.lineWidth = 1.7;
           x.beginPath();
           x.moveTo(a - 7, q.y0 + 2);
@@ -358,7 +358,7 @@
               x.arc(a, b, 10, 0, TAU);
               x.fillStyle = '#8fe0c3';
               x.fill();
-              q.txt('ab'[i], a, b + 4.5, '#06181a', 'center', 700, 13);
+              q.txt('ab'[i], a, b + 4.5, '#0a1630', 'center', 700, 13);
             }
           },
         });
@@ -488,7 +488,7 @@
       const d = val('phi'),
         p = (d * Math.PI) / 180,
         T = 1 / F,
-        o = '#ff8a1f';
+        o = '#e07b00';
       const mes = (q, x, y1, y2, s, g = 1) => {
         const k = q.x;
         k.strokeStyle = k.fillStyle = o;
