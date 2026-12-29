@@ -1259,6 +1259,7 @@ const TEXTES = (() => {
       del: 'Retirer ce fil',
       hnt: 'Indice',
       sho: 'Me montrer',
+      etp: 'Étapes',
       stF: 'réussie',
       stV: 'montrée',
       sch: 'Schéma',
@@ -1497,7 +1498,7 @@ const TEXTES = (() => {
     Object.assign(D.fr.H, {
       dec: [
         'Boîte à décades R',
-        "Quatre boutons : milliers, centaines, dizaines et unités d'ohms. Appuyer au centre : remise à 0. On peut aussi taper la valeur.",
+        "Quatre boutons : milliers, centaines, dizaines et unités d'ohms. Tournez-les, ou touchez − et +. On peut aussi taper la valeur.",
       ],
     });
     D.fr.H2 = {
@@ -1587,6 +1588,7 @@ const TEXTES = (() => {
       del: 'Remove this wire',
       hnt: 'Hint',
       sho: 'Show me',
+      etp: 'Steps',
       stF: 'completed',
       stV: 'shown',
       sch: 'Diagram',
@@ -1825,7 +1827,7 @@ const TEXTES = (() => {
     Object.assign(D.en.H, {
       dec: [
         'Decade box R',
-        'Four knobs: thousands, hundreds, tens and units of ohms. Press the centre: back to 0. You can also type the value.',
+        'Four knobs: thousands, hundreds, tens and units of ohms. Turn them, or tap − and +. You can also type the value.',
       ],
     });
     D.en.H2 = {

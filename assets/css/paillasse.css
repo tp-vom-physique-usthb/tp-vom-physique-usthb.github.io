@@ -2642,3 +2642,178 @@ html[lang='en'] #gon::before {
     flex: 1 1 60px;
   }
 }
+
+/* boîte R : boutons − et + sous chaque décade */
+.dck {
+  gap: 3px;
+}
+.dock .dcb b {
+  max-width: 74px;
+  line-height: 1.1;
+}
+.pm {
+  display: flex;
+  align-items: center;
+}
+.pm small {
+  min-width: 34px;
+  text-align: center;
+}
+.pm button {
+  width: 24px;
+  height: 26px;
+  padding: 0;
+  border: 2px solid var(--encre);
+  background: #fff;
+  color: var(--encre);
+  font: 700 19px/1 var(--txt);
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.pm button:hover {
+  border-color: var(--stylo);
+  color: var(--stylo);
+}
+.pm button:active {
+  background: var(--encre);
+  color: #fff;
+}
+#sch .rbx {
+  fill: transparent;
+  cursor: pointer;
+}
+#sch .rbx:hover {
+  stroke: var(--signal);
+  stroke-width: 4;
+}
+.dcb.vu {
+  animation: dcb 0.9s;
+}
+@keyframes dcb {
+  0%,
+  60% {
+    outline: 3px solid var(--signal);
+    outline-offset: 4px;
+  }
+  100% {
+    outline: 3px solid transparent;
+    outline-offset: 4px;
+  }
+}
+.et {
+  display: none;
+}
+@media (max-width: 1100px) {
+  .bk1 {
+    align-items: center;
+  }
+  .bk1 h3 {
+    flex: 1;
+  }
+  .dock .et {
+    display: inline-flex;
+    flex: none;
+    background: var(--encre);
+    color: #fff;
+  }
+  .fo {
+    margin: 0;
+  }
+  .dock.min .et {
+    display: none;
+  }
+  .bk.lst {
+    grid-template-rows: auto;
+  }
+  .bk.lst .fo,
+  .bk.lst > :not(.bk1),
+  .dock.lst .dcb {
+    display: none;
+  }
+  .bk.lst .bk1 {
+    flex-wrap: wrap;
+  }
+  .bk.lst .pls {
+    display: block;
+    flex: 1 1 100%;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-height: 56vh;
+    overflow: auto;
+    border-top: 2px solid var(--encre);
+  }
+  .bk.lst .pls button {
+    display: block;
+    width: 100%;
+    min-height: 43px;
+    padding: 6px 4px 6px 8px;
+    border: 0;
+    border-left: 5px solid transparent;
+    border-bottom: 1px solid var(--filet);
+    background: none;
+    text-align: left;
+    font: 600 18px/1.15 var(--txt);
+    color: var(--encre);
+  }
+  .bk.lst .pls b {
+    color: var(--stylo);
+  }
+  .bk.lst .pls .on {
+    border-left-color: var(--stylo);
+    background: var(--clair);
+  }
+  .pls i {
+    font-style: normal;
+    color: var(--juste);
+  }
+  .pls .see i {
+    color: var(--signal);
+  }
+}
+@media (max-width: 700px) {
+  .dock .dcb {
+    gap: 4px;
+  }
+  .dck {
+    display: grid;
+    grid-template-columns: 32px 32px;
+    align-items: center;
+    justify-items: center;
+    gap: 4px 0;
+  }
+  .dock .dck .knob {
+    --s: 28px;
+  }
+  .pm {
+    display: contents;
+  }
+  .pm small {
+    grid-area: 1/2;
+    min-width: 0;
+    font-size: 12.5px;
+  }
+  .pm button {
+    grid-area: 2/1;
+    width: 34px;
+    height: 34px;
+    font-size: 23px;
+  }
+  .pm small + button {
+    grid-area: 2/2;
+    margin-left: -2px;
+  }
+  .dock.au .dcb:not(.vu) {
+    display: none;
+  }
+  .dock .dcb input[type='text'] {
+    width: 74px;
+    padding: 3px 6px;
+  }
+  .dcb label {
+    align-self: end;
+    height: 34px;
+  }
+}

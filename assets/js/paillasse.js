@@ -2410,14 +2410,13 @@
     };
   const dkn = (k) => {
     const p = 10 ** k,
-      q = () => Math.floor(bR() / p) % 10,
-      put = (v) => sR(bR() + (v - q()) * p);
+      q = () => Math.floor(bR() / p) % 10;
     return {
       px: 12,
       ang: () => -135 + 30 * q(),
-      turn: (d) => put(cl(q() + d, 0, 9)),
-      push: () => put(0),
+      turn: (d) => sR(cl(bR() + d * p, 0, 9999)),
       v: () => q() + ' × ' + p + ' Ω',
+      mid: 1,
     };
   }; // boîte à décades
   const KN = {
@@ -2618,7 +2617,7 @@
         x = (e.clientX - r.left) / r.width - 0.5,
         y = (e.clientY - r.top) / r.height - 0.5;
       if (Math.hypot(x, y) < 0.2 && pushK(id)) return;
-      spin(id, x < 0 ? -1 : 1, true);
+      spin(id, x < (k.mid ? -0.12 : 0) ? -1 : 1, true);
     });
     el.addEventListener('pointercancel', () => (dn = false));
     el.addEventListener(
@@ -2644,6 +2643,36 @@
       }
     });
   });
+
+  // boîte R : un appui avance d'un cran, un appui maintenu continue
+  {
+    let rp = 0;
+    const D = $('dcb'),
+      fin = () => {
+        clearTimeout(rp);
+        rp = 0;
+      },
+      pas = (b) => spin('r' + b.dataset.dk, +b.dataset.d);
+    D.addEventListener('pointerdown', (e) => {
+      const b = e.target.closest('[data-dk]');
+      if (!b || e.button) return;
+      pas(b);
+      const g = () => {
+        pas(b);
+        rp = setTimeout(g, 110);
+      };
+      fin();
+      rp = setTimeout(g, 380);
+    });
+    D.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-dk]');
+      if (b && !e.detail) pas(b);
+    });
+    D.addEventListener('contextmenu', (e) => {
+      if (e.target.closest('[data-dk]')) e.preventDefault();
+    });
+    for (const v of ['pointerup', 'pointercancel', 'pointerleave']) addEventListener(v, fin, true);
+  }
 
   // ================= Afficheur du GBF =================
   const SEG = {
@@ -3712,6 +3741,9 @@
           `<rect x="${x - w / 2 + 6}" y="${yy - 13}" width="${w - 12}" height="24" fill="#0a1630" stroke="#17386b" stroke-width="1.2"/><text x="${x}" y="${yy + 5}" text-anchor="middle" class="rv">${l}</text>`,
         );
         T(x, yy + 26, 'R', 'iv');
+        o.push(
+          `<rect class="rbx" x="${x - w / 2}" y="${y - ht / 2}" width="${w}" height="${ht}"><title>${t('H').dec[0]}</title></rect>`,
+        );
       } else if (k === 'L') {
         box('#17386b', '#17386b');
         o.push(
@@ -4712,6 +4744,16 @@
       helpDef();
       toTable();
     }
+  });
+  $('sch').addEventListener('click', (e) => {
+    if (!e.target.closest('.rbx')) return;
+    const d = $('dcb');
+    d.scrollIntoView({ block: 'nearest' });
+    d.classList.remove('vu');
+    void d.offsetWidth;
+    d.classList.add('vu');
+    $('dcv').focus({ preventScroll: true });
+    $('dcv').select();
   });
   $('dcv').addEventListener('input', (e) => {
     const v = parseInt(e.target.value.replace(/\s/g, ''), 10);
@@ -5830,12 +5872,14 @@
         .join('');
       $('etl').innerHTML = pls;
       $('bk').innerHTML =
-        `<div class="bk1"><h3><b>${n + 1}.</b> ${sb(x[0])}</h3><ol class="tabs pls">${pls}</ol><button class="btn fo" data-bb="fo" aria-expanded="${!S.b.fold}" aria-label="${t(S.b.fold ? 'unfold' : 'fold')}" title="${t(S.b.fold ? 'unfold' : 'fold')}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 ${S.b.fold ? '10.5l5-5 5 5' : '5.5l5 5 5-5'}"/></svg></button></div><p class="bk2">${x[1]}</p>${s.tb ? cmpT() : ''}<div class="bk3"><span id="bch" style="display:contents"></span>${x[3] ? x[3].map((l, j) => `<label${l.length > 13 ? ' class="w"' : ''}><span>${sb(l)}</span><input type="text" inputmode="decimal" autocomplete="off" value="${String(an[j] ?? '').replace(/["<>&]/g, '')}"></label>`).join('') : ''}${s.cv ? cvForm() : ''}<div class="acts">${x[3] ? `<button class="btn pri" data-bb="ck">${t('chk')}</button>` : ''}${done && n < T.st.length - 1 ? `<button class="btn${x[3] ? '' : ' pri'}" data-bb="nx">${t('nxt')}</button>` : ''}<button class="btn bsb" data-bb="sc">${t('sch')}</button><button class="btn" data-bb="hi">${t('hnt')}</button>${s.go ? `<button class="btn help" data-bb="so">${t('sho')}</button>` : ''}</div></div><svg class="bsc" id="bsc" viewBox="0 0 268 132" role="img" aria-label="${t('sch')}"></svg><p class="ms ${MS[2]}" id="ms" aria-live="polite"><b>${MS[0]}</b> ${MS[1]}</p>`;
+        `<div class="bk1"><h3><b>${n + 1}.</b> ${sb(x[0])}</h3><button class="btn et" data-bb="et" aria-expanded="false">${t('etp')} ${n + 1}/${T.st.length}</button><ol class="pls">${pls}</ol><button class="btn fo" data-bb="fo" aria-expanded="${!S.b.fold}" aria-label="${t(S.b.fold ? 'unfold' : 'fold')}" title="${t(S.b.fold ? 'unfold' : 'fold')}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 ${S.b.fold ? '10.5l5-5 5 5' : '5.5l5 5 5-5'}"/></svg></button></div><p class="bk2">${x[1]}</p>${s.tb ? cmpT() : ''}<div class="bk3"><span id="bch" style="display:contents"></span>${x[3] ? x[3].map((l, j) => `<label${l.length > 13 ? ' class="w"' : ''}><span>${sb(l)}</span><input type="text" inputmode="decimal" autocomplete="off" value="${String(an[j] ?? '').replace(/["<>&]/g, '')}"></label>`).join('') : ''}${s.cv ? cvForm() : ''}<div class="acts">${x[3] ? `<button class="btn pri" data-bb="ck">${t('chk')}</button>` : ''}${n < T.st.length - 1 ? `<button class="btn${done && !x[3] ? ' pri' : ''}" data-bb="nx">${t('nxt')}</button>` : ''}<button class="btn bsb" data-bb="sc">${t('sch')}</button><button class="btn" data-bb="hi">${t('hnt')}</button>${s.go ? `<button class="btn help" data-bb="so">${t('sho')}</button>` : ''}</div></div><svg class="bsc" id="bsc" viewBox="0 0 268 132" role="img" aria-label="${t('sch')}"></svg><p class="ms ${MS[2]}" id="ms" aria-live="polite"><b>${MS[0]}</b> ${MS[1]}</p>`;
       SCK = '';
       CHB = '';
       CVE = false;
       $('dock').classList.toggle('min', S.b.fold);
       $('dock').classList.toggle('cv', !!s.cv);
+      $('dock').classList.toggle('au', !!s.auto);
+      $('dcb').classList.remove('vu');
       for (const l of document.querySelectorAll('.tabs')) {
         const o = l.querySelector('.on');
         if (o) l.scrollLeft = o.parentElement.offsetLeft - l.offsetLeft - (l.clientWidth - o.offsetWidth) / 2;
@@ -5846,7 +5890,7 @@
       SCK = c;
       $('bsc').innerHTML = sketch(s.sc);
     }
-    $('dcb').hidden = !s.rb;
+    $('dcb').hidden = !PARTS[S.tp].includes('R');
     curveB();
     tickB();
   }
@@ -5902,7 +5946,12 @@
     else if (d.bb === 'so') showB();
     else if (d.bb === 'ck') checkB();
     else if (d.bb === 'ad') cvAdd();
-    else if (d.bb === 'nx') goS(curI() + 1);
+    else if (d.bb === 'et') {
+      const o = $('bk').classList.toggle('lst');
+      b.setAttribute('aria-expanded', o);
+      $('dock').classList.toggle('lst', o);
+      if (o) $('bk').querySelector('.pls .on')?.scrollIntoView({ block: 'nearest' });
+    } else if (d.bb === 'nx') goS(curI() + 1);
     else if (d.bb === 'fo') {
       S.b.fold = !S.b.fold;
       saveB();
@@ -5929,9 +5978,12 @@
   });
   function goS(i) {
     S.b.st[S.tp] = cl(i, 0, BST[S.tp].length - 1);
+    if (S.b.aw) autoW();
     const k = curS().kit;
     if (k && left(k) > 0) S.b.sel = k;
     S.b.fold = false;
+    $('bk').classList.remove('lst');
+    $('dock').classList.remove('lst');
     GHO = null;
     ERJ = [];
     ARMB = SELW = null;
@@ -6069,7 +6121,7 @@
   // ================= Choix du TP et du mode =================
   const saveB = () => {
     try {
-      localStorage.setItem('osc-tp', JSON.stringify({ v: 2, m: S.m, tp: S.tp, b: S.b, L: S.w.L }));
+      localStorage.setItem('osc-tp', JSON.stringify({ v: 3, m: S.m, tp: S.tp, b: S.b, L: S.w.L }));
     } catch (e) {}
   };
   const toTable = () => {
@@ -6081,7 +6133,6 @@
       y = r.top + scrollY - (LA?.st ? 84 : 96);
     scrollTo({ top: Math.max(0, y), behavior: RM ? 'auto' : 'smooth' });
   };
-  const WPR = { tp0: 'rc', tp1: 'rlc', tp2: 'rlcs', tp3: 'tp3v', tp4: 'tp4a' };
   function bans() {
     const T = t('TP');
     $('tps').setAttribute('aria-label', t('tG'));
@@ -6092,7 +6143,7 @@
     }).join('');
     if ($('tps').innerHTML !== h) $('tps').innerHTML = h;
     document.querySelectorAll('#mod button').forEach((b) => {
-      const on = b.dataset.mod === S.m;
+      const on = isB() && (b.dataset.mod === 'w') === !!S.b.aw;
       b.classList.toggle('on', on);
       b.setAttribute('aria-pressed', on);
     });
@@ -6114,11 +6165,91 @@
     helpDef();
     saveB();
   }
+  const cp = (x) => JSON.parse(JSON.stringify(x)),
+    mes0 = () =>
+      Math.max(
+        0,
+        BST[S.tp].findIndex((s) => s.an || s.cv),
+      );
+  function placeW(s) {
+    const L = solW(s);
+    if (!L.length) return;
+    const ks = new Set(L.map((x) => x[0]));
+    S.b.w[S.tp] = wires().filter((w) => !ks.has(w.k));
+    for (let [k, a, b] of L) {
+      if (typeof b === 'function') b = b();
+      if (!a || !b) continue;
+      wires().push({ id: newId(), k, a, b });
+      if (a[0] === 'S') S.ch[+a[1] - 1].on = true;
+    }
+  }
+  function autoW() {
+    ANI++;
+    UN = [];
+    ARMB = SELW = null;
+    GHO = null;
+    ERJ = [];
+    const i = curI(),
+      B = BST[S.tp],
+      ok = okM(),
+      see = S.b.see[S.tp] || (S.b.see[S.tp] = {});
+    for (let j = 0; j <= i; j++) {
+      S.b.st[S.tp] = j;
+      placeW(B[j]);
+      if (!B[j].an && !B[j].cv && !B[j].tb && !ok[j]) {
+        see[j] = 1;
+        ok[j] = 2;
+      }
+    }
+    S.b.st[S.tp] = i;
+  }
+  function enterW() {
+    const k = mes0();
+    if (curI() < k) S.b.st[S.tp] = k;
+    autoW();
+    const g = S.tp === 'tp0' ? null : BST[S.tp][3];
+    if (g?.set) {
+      if (g.R !== undefined) S.b.R = g.R;
+      setup({ ...g.set, w: { ext: S.w.ext } }, true);
+      S.menu = S.rm = null;
+    }
+  }
+  // passer d'un mode à l'autre sans perdre le montage de l'étudiant
+  function modeB(m) {
+    if (!isB()) {
+      S.task = null;
+      S.hide = 0;
+      setMode('b');
+    }
+    const b = S.b;
+    if (m === 'w' && !b.aw) {
+      b.bk = cp({ w: b.w, st: b.st, ok: b.ok, see: b.see });
+      b.aw = 1;
+    } else if (m === 'b' && b.aw) {
+      b.aw = 0;
+      const k = b.bk;
+      b.bk = null;
+      for (const q of TPL) {
+        b.w[q] = k?.w?.[q] || [];
+        b.st[q] = k?.st?.[q] || 0;
+        BST[q].forEach((s, j) => {
+          if (s.an || s.cv || s.tb) return;
+          for (const x of ['ok', 'see']) {
+            const v = k?.[x]?.[q]?.[j];
+            if (!b[x][q]) b[x][q] = {};
+            v ? (b[x][q][j] = v) : delete b[x][q][j];
+          }
+        });
+      }
+    }
+  }
   function setTP(k, go) {
+    if (!isB()) modeB(S.b.aw ? 'w' : 'b');
     S.tp = k;
     S.tpw = true;
     ANI++;
     DR = null;
+    if (S.b.aw) enterW();
     if (isB()) {
       UN = [];
       S.b.sel = curS().kit || S.b.sel;
@@ -6131,19 +6262,9 @@
       saveB();
       ui();
       dirty = true;
-    } else {
-      S.task = null;
-      S.hide = 0;
-      preset(WPR[k]);
-      S.tpw = true;
-      ui();
-      tasks();
-      dirty = true;
     }
-    if (go)
-      requestAnimationFrame(() => {
-        isB() ? toTable() : toScope();
-      });
+    tasks();
+    if (go) requestAnimationFrame(() => (S.b.aw ? toScope() : toTable()));
   }
   $('tps').addEventListener('click', (e) => {
     const k = e.target.closest('button')?.dataset.tp;
@@ -6151,8 +6272,8 @@
   });
   $('mod').addEventListener('click', (e) => {
     const m = e.target.closest('button')?.dataset.mod;
-    if (!m || m === S.m) return;
-    setMode(m);
+    if (!m || (isB() && (m === 'w') === !!S.b.aw)) return;
+    modeB(m);
     setTP(S.tp, 1);
   });
   $('empb').addEventListener('click', () => toTable());
@@ -6163,19 +6284,29 @@
     } catch (e) {}
     if (!d || !TPL.includes(d.tp)) return false;
     S.tp = d.tp;
-    S.m = d.m === 'w' ? 'w' : 'b';
+    S.m = 'b';
     if (d.L in LV) S.w.L = d.L;
-    const b = bdef();
-    for (const k of TPL) {
-      S.tp = k;
-      const P = new Set([...posts(), ...JGB, ...JSC]);
-      b.w[k] = (d.b?.w?.[k] || [])
-        .filter((w) => w && P.has(w.a) && P.has(w.b) && kindFor(w.a, w.b).k === w.k)
-        .map((w, i) => ({ id: i + 1, k: w.k, a: w.a, b: w.b }));
+    const b = bdef(),
+      lit = (q) => {
+        const o = {};
+        for (const k of TPL) {
+          S.tp = k;
+          const P = new Set([...posts(), ...JGB, ...JSC]);
+          o[k] = (Array.isArray(q?.[k]) ? q[k] : [])
+            .filter((w) => w && P.has(w.a) && P.has(w.b) && kindFor(w.a, w.b).k === w.k)
+            .map((w, i) => ({ id: i + 1, k: w.k, a: w.a, b: w.b }));
+        }
+        S.tp = d.tp;
+        return o;
+      };
+    b.w = lit(d.b?.w);
+    if (d.b?.aw || (d.v === 2 && d.m === 'w')) {
+      b.aw = 1;
+      const k = d.b?.aw ? d.b.bk : d.b;
+      b.bk = { w: lit(k?.w), st: k?.st || {}, ok: k?.ok || {}, see: k?.see || {} };
     }
-    S.tp = d.tp;
     b.R = cl(Math.round(+d.b?.R || 0), 0, 9999);
-    if (d.v === 2) {
+    if (d.v === 2 || d.v === 3) {
       for (const q of ['st', 'ok', 'see', 'an']) if (d.b?.[q] && typeof d.b[q] === 'object') b[q] = d.b[q];
       for (const k of ['tp2', 'tp4'])
         b.pts[k] = (Array.isArray(d.b?.pts?.[k]) ? d.b.pts[k] : []).filter(
@@ -6670,7 +6801,7 @@
     const C = $('ctask'),
       k = S.task;
     C.hidden = !k;
-    $('dock').hidden = !isB() && !k;
+    $('dock').hidden = !isB() && !k && S.w.c !== 'rlc';
     if (!k) {
       C.innerHTML = '';
       return;
@@ -6850,10 +6981,7 @@
       tp = q.get('tp'),
       ex = q.get('ex'),
       vo = q.get('voir');
-    if (loadB() && !isB()) {
-      preset(WPR[S.tp]);
-      if (innerWidth < 620) S.rm = null;
-    }
+    loadB();
     try {
       for (const k of JSON.parse(localStorage.getItem('osc-ex') || '[]')) if (ALL.includes(k)) S.done[k] = 1;
     } catch (e) {}
@@ -6863,7 +6991,14 @@
       S.task = null;
       setup({ w: { c: 'dir' } });
       const et = parseInt(q.get('etape'), 10);
+      /* lien direct vers une mesure : le montage est posé d'avance, sauf si l'étudiant a déjà le sien */ if (
+        et > mes0() &&
+        wires().length < 6
+      )
+        modeB('w');
+      else if (!(et > 0) || et <= mes0()) modeB('b');
       if (et > 0) S.b.st[tp] = cl(et - 1, 0, BST[tp].length - 1);
+      saveB();
       S.b.sel = curS().kit || 'bs';
       nextK();
     }
@@ -6883,6 +7018,12 @@
     rp.observe($('glass'));
     resize();
     setLang(LANG);
+    if (!ex && !vo && S.b.aw) {
+      enterW();
+      saveB();
+      ui();
+      dirty = true;
+    }
     if (ex && TK[ex]) load(ex);
     else if (vo && PRE[vo]) {
       setMode('w');
