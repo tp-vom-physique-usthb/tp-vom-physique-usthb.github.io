@@ -265,6 +265,9 @@ sup {
   margin-top: 7px;
   color: var(--doux);
 }
+.pied .auteur {
+  color: var(--texte);
+}
 .pied .reel {
   font-weight: 600;
   color: var(--texte);
