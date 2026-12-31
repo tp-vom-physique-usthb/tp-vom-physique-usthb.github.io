@@ -1,4 +1,6 @@
-# TP de VOM, Faculté de Physique, USTHB
+# TP de VOM
+
+Ces TP sont des simulations des TP de l'USTHB : https://fphy.usthb.dz/cours+en+ligne/cours-en-ligne
 
 Paillasse virtuelle pour les TP de vibrations et oscillations (Physique 3) : les étudiants câblent eux-mêmes le montage, règlent le GBF et mesurent à l'oscilloscope. Site en français et en anglais, sans installation, sans compte et sans publicité.
 
@@ -34,8 +36,7 @@ Pour essayer sans internet, double-cliquez sur `index.html`.
 | `assets/js/paillasse.js` | le simulateur : circuits, oscilloscope, GBF, câblage |
 | `assets/js/signaux.js` | les petits écrans de l'accueil et du mode d'emploi |
 | `assets/css/site.css` | les couleurs et les polices communes |
-| `assets/img/logo-usthb.png` | le logo de l'en-tête et du bas de page |
-| `assets/img/filigrane.svg` | le filigrane « USTHB Faculty of Physics » |
+| `assets/img/filigrane.svg` | le filigrane « A. Kiouche » |
 
 **Valeurs des composants.** Elles sont volontairement différentes de celles du labo et n'apparaissent jamais à l'écran. Pour les changer, cherchez `Composants d'entraînement` dans `assets/js/paillasse.js` : les réponses attendues se recalculent toutes seules. Attention, une personne qui ouvre le code source peut les y lire.
 
@@ -47,12 +48,11 @@ Le circuit réellement câblé est résolu par analyse nodale, harmonique par ha
 
 - Le GBF et l'oscilloscope ont été dessinés pour ce site. Ils ne portent aucune marque et ne reproduisent la façade d'aucun modèle du commerce.
 - La progression de l'étudiant reste dans son navigateur. Le site n'envoie rien et ne charge rien depuis un autre serveur.
-- Couleurs, traits et typographie suivent la charte « encre bleue, stylo rouge » des TP de la faculté. Le papier millimétré y est remplacé par l'écran de l'oscilloscope et son réticule.
-- Le logo de l'USTHB (`assets/img/logo-usthb.png`) appartient à l'université.
+- Couleurs, traits et typographie suivent la charte « encre bleue, stylo rouge ». Le papier millimétré y est remplacé par l'écran de l'oscilloscope et son réticule.
 - Polices Zilla Slab, B612 et STIX Two (SIL OFL) et Roboto Slab (Apache 2.0) : voir `assets/fonts/LICENCES.txt`.
 
 ---
 
 ## English summary
 
-Virtual bench for the vibrations and oscillations labs (Physics 3), Faculty of Physics, USTHB. Students wire the circuit themselves, set the function generator and measure on the oscilloscope. To publish: create a **public** repository named `tp-vom-physique-usthb.github.io` in the `tp-vom-physique-usthb` organisation, upload the content of this folder, then check **Settings > Pages** (*Deploy from a branch*, `main`, `/ (root)`). Component values are deliberately different from those of the lab and are never displayed.
+Virtual bench for the vibrations and oscillations labs (Physics 3), simulating the USTHB labs. Students wire the circuit themselves, set the function generator and measure on the oscilloscope. To publish: create a **public** repository named `tp-vom-physique-usthb.github.io` in the `tp-vom-physique-usthb` organisation, upload the content of this folder, then check **Settings > Pages** (*Deploy from a branch*, `main`, `/ (root)`). Component values are deliberately different from those of the lab and are never displayed.

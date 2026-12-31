@@ -1146,10 +1146,10 @@
     X.translate(R.cx, R.cy);
     X.rotate(-0.42);
     X.textAlign = 'center';
-    X.fillStyle = 'rgba(190,210,245,.13)';
+    X.fillStyle = 'rgba(190,210,245,.21)';
     X.font = '700 ' + cl(R.gw / 21, 12, 34) + 'px "Zilla Slab",serif';
-    X.fillText('USTHB  Faculty of Physics', 0, -R.gh * 0.2);
-    X.fillText(LANG === 'fr' ? 'USTHB  Faculté de Physique' : 'USTHB  Faculty of Physics', 0, R.gh * 0.2);
+    X.fillText('A. Kiouche', 0, -R.gh * 0.2);
+    X.fillText('A. Kiouche', 0, R.gh * 0.2);
     X.font = '500 ' + cl(R.gw / 32, 10, 20) + 'px "Zilla Slab",serif';
     X.fillText('simulation', 0, R.gh * 0.2 + cl(R.gw / 24, 13, 28));
     X.restore();

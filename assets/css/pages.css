@@ -17,12 +17,6 @@ section h2 {
 .facade {
   padding: clamp(24px, 3.6vh, 42px) 0 0;
 }
-.accroche {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 14px 40px;
-  align-items: center;
-}
 .accroche h1 {
   font-size: clamp(42px, 6.4vw, 82px);
   line-height: 0.98;
@@ -33,10 +27,6 @@ section h2 {
   max-width: 35em;
   font-size: 22px;
   line-height: 1.4;
-}
-.accroche img {
-  height: 136px;
-  width: auto;
 }
 .poste0 {
   position: relative;
@@ -652,12 +642,6 @@ input[type='range']::-moz-range-thumb {
   }
   .cadre {
     padding: 0 14px;
-  }
-  .accroche {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .accroche img {
-    display: none;
   }
   .accroche p,
   .tete p {

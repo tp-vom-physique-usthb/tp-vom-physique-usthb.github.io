@@ -1,5 +1,5 @@
-/* TP de VOM, USTHB. Couleurs, texte et éléments communs à toutes les pages.
-   Charte de la faculté : encre bleue, stylo rouge, Zilla Slab, traits de 2 px, coins droits, ni ombre ni dégradé.
+/* TP de VOM. Couleurs, texte et éléments communs à toutes les pages.
+   Charte : encre bleue, stylo rouge, Zilla Slab, traits de 2 px, coins droits, ni ombre ni dégradé.
    Le papier millimétré de la charte est remplacé par l'écran de l'oscilloscope et son réticule. */
 :root {
   --page: #fff;
@@ -101,7 +101,7 @@ sup {
   white-space: nowrap;
 }
 
-/* en-tête : toujours blanc, pour respecter le logo */
+/* en-tête */
 .barre {
   display: flex;
   align-items: center;
@@ -113,17 +113,12 @@ sup {
 .marque {
   display: flex;
   align-items: center;
-  gap: 13px;
+  min-height: 50px;
   font-weight: 700;
   font-size: 23px;
   line-height: 1.05;
   text-decoration: none;
   white-space: nowrap;
-}
-.marque img {
-  height: 54px;
-  width: auto;
-  flex: none;
 }
 .marque:hover {
   color: var(--encre);
@@ -244,19 +239,15 @@ sup {
 
 /* bas de page */
 .pied {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 0 28px;
-  align-items: center;
   padding: 26px max(24px, calc((100vw - 1248px) / 2)) 32px;
   border-top: 2px solid var(--encre);
   background: #fff;
   font-size: 17px;
   line-height: 1.4;
 }
-.pied img {
-  height: 92px;
-  width: auto;
+.pied a {
+  font-weight: 600;
+  overflow-wrap: anywhere;
 }
 .pied p {
   max-width: 88ch;
@@ -264,6 +255,9 @@ sup {
 .pied p + p {
   margin-top: 7px;
   color: var(--doux);
+}
+.pied .src {
+  max-width: none;
 }
 .pied .auteur {
   color: var(--texte);
@@ -280,9 +274,6 @@ sup {
     flex-wrap: wrap;
     padding: 7px 14px 0;
     gap: 0 16px;
-  }
-  .marque img {
-    height: 46px;
   }
   .liens {
     order: 3;
@@ -301,8 +292,6 @@ sup {
     min-height: 40px;
   }
   .pied {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
     padding: 24px 14px 32px;
   }
 }

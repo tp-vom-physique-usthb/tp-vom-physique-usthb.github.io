@@ -140,9 +140,9 @@
       q.translate(cx, cy);
       q.rotate(-0.3);
       q.textAlign = 'center';
-      q.fillStyle = 'rgba(190,210,245,.13)';
+      q.fillStyle = 'rgba(190,210,245,.21)';
       q.font = '700 ' + borne(gw / 20, 13, 38) + 'px "Zilla Slab",serif';
-      q.fillText('USTHB  Faculty of Physics', 0, gw / 60);
+      q.fillText('A. Kiouche', 0, gw / 60);
       q.restore();
       q.lineWidth = 1;
       q.strokeStyle = 'rgba(150,178,225,.30)';
